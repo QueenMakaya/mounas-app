@@ -6,9 +6,9 @@ import { useFormStatus } from 'react-dom';
 import { track } from '@vercel/analytics';
 import { startFirstWord } from '@/app/auth-actions';
 import MounasLogo from '@/components/brand/MounasLogo';
-import { GUARANTEE, MONTHLY_PRICE, STRIPE_PAYMENT_LINK, TRIAL_DAYS } from '@/lib/config';
+import { EXPO, GUARANTEE, MONTHLY_PRICE, STRIPE_PAYMENT_LINK, TRIAL_DAYS } from '@/lib/config';
 import NoCardLink from '@/components/site/NoCardLink';
-import ExpoOffer from '@/components/expo/ExpoOffer';
+import MobileMoneyTrial from '@/components/marketing/MobileMoneyTrial';
 import { useExpoVisit } from '@/lib/expo-client';
 import { DEMO_MINUTES } from '@/lib/demo';
 import { sendFunnelStep } from '@/lib/funnel-client';
@@ -79,6 +79,8 @@ export default function OnboardingFlow({ access }: { access: Access }) {
   const numbers = asksNumbers(profile.age);
   const math = numbers ? MATH_CHOICES.find((c) => c.value === profile.math) : undefined;
   const chess = numbers ? CHESS_CHOICES.find((c) => c.value === profile.chess) : undefined;
+  // The trial form's age list writes « 9 ans et + ».
+  const ageLabel = profile.age === '9+' ? '9 ans et +' : (AGE_CHOICES.find((c) => c.value === profile.age)?.label ?? '');
   const finalProfile: ChildProfile = { ...profile, name, level: levelValue, math: math?.value ?? '', chess: chess?.value ?? '' };
 
   const go = (to: number) => {
@@ -284,7 +286,30 @@ export default function OnboardingFlow({ access }: { access: Access }) {
               </div>
             </section>
 
-            {access !== 'member' && expo && <ExpoOffer className="mt-4" />}
+            {access !== 'member' && expo && (
+              <section className="mt-6">
+                <h2 className="text-center font-display text-2xl font-bold leading-tight">
+                  Ses {TRIAL_DAYS} jours gratuits commencent maintenant
+                </h2>
+                <p className="mt-2 text-center text-ink-soft">
+                  Pas de carte bancaire. L’app s’ouvre tout de suite sur {name ? `le premier mot ${whose}` : 'son premier mot'}.
+                </p>
+                <div className="mt-4">
+                  <MobileMoneyTrial
+                    formal
+                    page="/commencer"
+                    country="Côte d'Ivoire"
+                    childAge={ageLabel}
+                    openApp={{ level: levelValue, themes: themesFor(profile.interests).join('|') }}
+                    submitLabel={`Commencer mes ${TRIAL_DAYS} jours gratuits`}
+                    onSubmit={finish}
+                  />
+                </div>
+                <p className="mt-4 text-center text-sm text-ink-soft">
+                  Ensuite, l’offre de lancement : un an pour {EXPO.price}, à régler par Mobile Money.
+                </p>
+              </section>
+            )}
             {access !== 'member' && !expo && (
               <section className="mt-4 rounded-[28px] bg-[#F1E9F8] p-5 text-center">
                 <h2 className="font-display text-lg font-bold">Envie de continuer après la démo ?</h2>
@@ -304,6 +329,13 @@ export default function OnboardingFlow({ access }: { access: Access }) {
               </section>
             )}
 
+            {access !== 'member' && expo ? (
+              <form action={startFirstWord} onSubmit={finish} className="mt-6 text-center">
+                <input type="hidden" name="level" value={levelValue} />
+                <input type="hidden" name="themes" value={themesFor(profile.interests).join('|')} />
+                <DemoLink />
+              </form>
+            ) : (
             <Footer>
               <form action={startFirstWord} onSubmit={finish}>
                 <input type="hidden" name="level" value={levelValue} />
@@ -316,6 +348,7 @@ export default function OnboardingFlow({ access }: { access: Access }) {
                 </p>
               )}
             </Footer>
+            )}
           </>
         )}
       </div>
@@ -359,6 +392,16 @@ function Primary({
   return (
     <button type={submit ? 'submit' : 'button'} onClick={onClick} disabled={disabled} className={PRIMARY}>
       {children} <span aria-hidden="true" className="ml-2">→</span>
+    </button>
+  );
+}
+
+/** Abidjan: the 60-minute demo stays possible, but only as a small link under the trial form. */
+function DemoLink() {
+  const { pending } = useFormStatus();
+  return (
+    <button type="submit" disabled={pending} className="text-sm font-semibold text-ink-soft underline underline-offset-4">
+      {pending ? 'On ouvre la démo…' : `Juste regarder la démo (${DEMO_MINUTES} minutes, sans inscription)`}
     </button>
   );
 }
