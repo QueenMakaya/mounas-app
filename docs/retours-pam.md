@@ -146,6 +146,7 @@ Liste vivante des améliorations demandées. On coche quand c'est fait (avec la 
   - chaque enfant a **ses propres progrès** (mots, niveau, calcul, missions, échecs) : aujourd'hui tout est rangé
     par email (1 ligne Familles = 1 parent, une seule « Progression »), donc il faut séparer les progrès par enfant,
     sur l'appareil et dans Airtable ;
-  - **un prix pour l'enfant en plus** à afficher (montant à confirmer par Pam). Prix actuels : 10 $/mois (Stripe),
-    30 000 FCFA/an (offre Abidjan).
+  - **le prix** : le même abonnement (10 $/mois) couvre **jusqu'à 3 enfants** ; à partir du 4e enfant,
+    **+5 $/mois par enfant** en plus. À afficher sur les pages de prix et au moment d'ajouter un 4e enfant.
+    À confirmer pour l'offre Abidjan (30 000 FCFA/an) : même règle, et quel montant en FCFA pour un enfant en plus ?
 - [ ] **Autres changements notés après l'Expo** : liste à retrouver avec Pam.
