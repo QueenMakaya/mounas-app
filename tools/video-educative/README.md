@@ -7,6 +7,7 @@ Moteur léger pour les vidéos éducatives Les Mounas (écrans SVG, voix brouill
 - `script_sons.py` : épisode « Un, deux, trois : les trois sons ».
 - `script_voyelles.py` + `draw_afro.py` : épisode « Voyelles et consonnes » (djembé, tata Awa la griotte, baobab, main aux voyelles).
 - `script_nez.py` + `draw_nez.py` : épisode « Les sons du nez » (Samba l'éléphant, balafon, carte d'Afrique).
+- `script_abc.py` + `draw_abc.py` : épisode « L'alphabet des sons » (26 lettres sur lignes d'écriture, grande bouche qui montre le son, un mot illustré par lettre ; texte à enregistrer dans `docs/voix/alphabet-des-sons.md`). `python3 script_abc.py frames [n...]` rend les écrans dans `dry/`.
 - `fiche-sons.html` + `fiche-pdf.js` : la fiche Skool, exportée en PDF avec Playwright (`node fiche-pdf.js <html> <pdf>`).
 
 ## Lancer

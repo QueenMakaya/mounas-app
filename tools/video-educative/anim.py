@@ -75,6 +75,9 @@ def resolve(tpl, t, dur, tg, lvl, prog):
                 y = (y0 + v * tg) % 1120 - 20; xx = x + 22 * math.sin(tg * w + rot)
                 o.append(f'<rect x="{xx:.0f}" y="{y:.0f}" width="13" height="7" fill="{r.choice(PAL)}" transform="rotate({rot + tg * 90 * w:.0f} {xx:.0f} {y:.0f})"/>')
             return ''.join(o)
+        if name == 'TALK':     # la grande bouche s'ouvre un peu avec la voix
+            cx, cy = a; k = 1 + 0.06 * min(lvl, 1.5)
+            return f'transform="translate({cx} {cy}) scale({1 + 0.02 * min(lvl, 1.5):.3f} {k:.3f}) translate(-{cx} -{cy})"'
         if name == 'WAVE':
             return f'transform="rotate({10 * max(0.0, 1 - t / 1.8) * math.sin(2 * math.pi * 1.6 * t):.1f} {a[0]} {a[1]})"'
         return ''
