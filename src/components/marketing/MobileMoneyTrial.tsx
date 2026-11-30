@@ -20,7 +20,7 @@ function visitSource(): string {
 }
 const noSubscribe = () => () => {};
 
-const AGES = ['0–2 ans', '3–4 ans', '5–6 ans', '7–8 ans', '9 ans et +'];
+const AGES = ['0–2 ans', '3–4 ans', '5–6 ans', '7–8 ans', '9 ans et +'] as const;
 
 /** Words that change between « tu » (the site) and « vous » (/abidjan). */
 const TEXT = {
@@ -54,7 +54,25 @@ const TEXT = {
  * The no-card trial form: /mobile-money (« tu ») and the offer of /abidjan
  * (« vous »), the page behind the QR code of the flyers and the roll-up.
  */
-export default function MobileMoneyTrial({ formal = false, page = '/mobile-money' }: { formal?: boolean; page?: string }) {
+export default function MobileMoneyTrial({
+  formal = false,
+  page = '/mobile-money',
+  openApp,
+  childAge = '',
+  country = '',
+  submitLabel = 'Ouvrir mon essai gratuit',
+  onSubmit,
+}: {
+  formal?: boolean;
+  page?: string;
+  /** End of /commencer: log the family in and open this first word as soon as the trial is open. */
+  openApp?: { level: string; themes: string };
+  /** Already known (questionnaire): preselected. */
+  childAge?: string;
+  country?: string;
+  submitLabel?: string;
+  onSubmit?: () => void;
+}) {
   const [state, action, pending] = useActionState(requestMobileMoneyTrial, initialMobileMoneyState);
   const source = useSyncExternalStore(noSubscribe, visitSource, () => '');
   const t = formal ? TEXT.vous : TEXT.tu;
@@ -86,9 +104,16 @@ export default function MobileMoneyTrial({ formal = false, page = '/mobile-money
   }
 
   return (
-    <form action={action} className="mx-auto flex w-full max-w-md flex-col gap-4 rounded-[28px] bg-white p-6 shadow-sm">
+    <form action={action} onSubmit={onSubmit} className="mx-auto flex w-full max-w-md flex-col gap-4 rounded-[28px] bg-white p-6 shadow-sm">
       <input type="hidden" name="source" value={source} />
       <input type="hidden" name="page" value={page} />
+      {openApp && (
+        <>
+          <input type="hidden" name="open" value="1" />
+          <input type="hidden" name="level" value={openApp.level} />
+          <input type="hidden" name="themes" value={openApp.themes} />
+        </>
+      )}
       {formal && <input type="hidden" name="formal" value="1" />}
       {/* Left empty by people; robots fill it in. */}
       <div aria-hidden="true" className="hidden">
@@ -147,7 +172,7 @@ export default function MobileMoneyTrial({ formal = false, page = '/mobile-money
           <label htmlFor="mm-country" className={labelClass} style={{ color: COLORS.ink }}>
             {t.country}
           </label>
-          <select id="mm-country" name="country" required defaultValue="" className={inputClass} style={inputStyle}>
+          <select id="mm-country" name="country" required defaultValue={country} className={inputClass} style={inputStyle}>
             <option value="" disabled>
               Choisir…
             </option>
@@ -162,7 +187,7 @@ export default function MobileMoneyTrial({ formal = false, page = '/mobile-money
           <label htmlFor="mm-age" className={labelClass} style={{ color: COLORS.ink }}>
             Âge de l’enfant
           </label>
-          <select id="mm-age" name="childAge" defaultValue="" className={inputClass} style={inputStyle}>
+          <select id="mm-age" name="childAge" defaultValue={AGES.includes(childAge as (typeof AGES)[number]) ? childAge : ''} className={inputClass} style={inputStyle}>
             <option value="">Facultatif</option>
             {AGES.map((a) => (
               <option key={a} value={a}>
@@ -203,7 +228,7 @@ export default function MobileMoneyTrial({ formal = false, page = '/mobile-money
         className="min-h-12 rounded-full px-6 py-3 text-lg font-bold shadow-md transition-opacity disabled:opacity-60"
         style={{ backgroundColor: COLORS.red, color: COLORS.cream }}
       >
-        {pending ? 'Un instant…' : 'Ouvrir mon essai gratuit'}
+        {pending ? (openApp ? 'On ouvre l’app…' : 'Un instant…') : submitLabel}
       </button>
 
       <a

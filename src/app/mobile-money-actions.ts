@@ -1,8 +1,12 @@
 'use server';
 
-import { headers } from 'next/headers';
+import { cookies, headers } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { after } from 'next/server';
 import { EXPO, MOBILE_MONEY } from '@/lib/config';
+import { firstWordFor } from '@/lib/first-word';
+import { LEVELS } from '@/lib/levels';
+import { SESSION_COOKIE, sessionCookieOptions, signSession } from '@/lib/session';
 import { notifyOwner, sendMobileMoneyWelcome } from '@/lib/email';
 import type { MobileMoneyState } from '@/lib/form-state';
 import { funnelRow, logFunnel } from '@/lib/funnel-log';
@@ -13,6 +17,29 @@ import { findAccess } from '@/lib/subscription';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (v: FormDataEntryValue | null, max = 120) => String(v ?? '').trim().slice(0, max);
+
+/**
+ * Logs in the family whose trial was just opened (same session as after the
+ * email code) and says where to go: a first word at the child's level, else
+ * the app's home. Null if the session can't be made: the success message and
+ * the welcome email (log in with the code) still work.
+ */
+async function openApp(email: string, rawLevel: string, rawThemes: string): Promise<string | null> {
+  const access = await findAccess(email);
+  if (access.status !== 'active') return null;
+  const session = await signSession(email, access.customerId);
+  if (!session) return null;
+  (await cookies()).set(SESSION_COOKIE, session, sessionCookieOptions);
+
+  const level = LEVELS.some((l) => l.value === rawLevel) ? rawLevel : null;
+  const themes = rawThemes
+    .split('|')
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .slice(0, 30);
+  const wordId = level ? await firstWordFor(level, themes) : null;
+  return wordId ? `/app/activity?id=${encodeURIComponent(wordId)}` : '/app';
+}
 
 /** Free trial without a card, paid afterwards by Mobile Money (/mobile-money). */
 export async function requestMobileMoneyTrial(_prev: MobileMoneyState, formData: FormData): Promise<MobileMoneyState> {
@@ -26,7 +53,8 @@ export async function requestMobileMoneyTrial(_prev: MobileMoneyState, formData:
   const operatorRaw = clean(formData.get('operator'), 40);
   const childAge = clean(formData.get('childAge'), 40);
   const source = clean(formData.get('source'), 200);
-  const page = clean(formData.get('page'), 40) === '/abidjan' ? '/abidjan' : '/mobile-money';
+  const pageRaw = clean(formData.get('page'), 40);
+  const page = pageRaw === '/abidjan' || pageRaw === '/commencer' ? pageRaw : '/mobile-money';
   // « vous » on /abidjan (trade-show parents), « tu » on the rest of the site.
   const vous = formData.get('formal') === '1';
   const say = (tu: string, v: string) => (vous ? v : tu);
@@ -112,6 +140,14 @@ export async function requestMobileMoneyTrial(_prev: MobileMoneyState, formData:
       `À faire avant le ${until} : lui envoyer sur WhatsApp les détails de paiement ${operator} (${EXPO.price}). Paiement reçu → dans Airtable « Accès offerts », repousser « Expire le » d'un an, mettre « Offre » sur « Famille Fondatrice Abidjan » si c'est une place de l'offre, et remplir « Référence paiement ». Sans paiement, l'accès se ferme tout seul.`,
     ]);
   });
+
+  // From the end of /commencer: the app opens at once, logged in for the
+  // trial, on a first word at the child's level. Only for a trial opened just
+  // now: an address that already had access above still goes through the code.
+  if (formData.get('open') === '1') {
+    const opened = await openApp(email, clean(formData.get('level'), 4), clean(formData.get('themes'), 600));
+    if (opened) redirect(opened);
+  }
 
   return {
     status: 'success',

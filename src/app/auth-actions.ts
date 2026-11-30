@@ -23,7 +23,7 @@ import {
 } from '@/lib/session';
 import { DEMO_CUSTOMER_ID, DEMO_EMAIL, DEMO_MINUTES, demoEnabled, demoLevelForAge, isDemo } from '@/lib/demo';
 import { logDemoStart } from '@/lib/demo-log';
-import { getActivitiesByFilters, getTodayActivity } from '@/lib/airtable';
+import { firstWordFor } from '@/lib/first-word';
 import { LEVELS } from '@/lib/levels';
 import { createPortalUrl, findAccess, findAccessByPhone, normalizePhone, readLoginCode, saveLoginCode } from '@/lib/subscription';
 
@@ -246,30 +246,10 @@ export async function startDemo(formData?: FormData): Promise<void> {
   // the right level: no home page, no extra click before playing.
   const level = demoLevelForAge(age);
   if (level) {
-    const wordId = await demoWordFor(level);
+    const wordId = await firstWordFor(level);
     if (wordId) redirect(`/app/activity?id=${encodeURIComponent(wordId)}`);
   }
   redirect('/app');
-}
-
-/**
- * A word of this level: today's if it fits, else one that changes each day,
- * taken among the child's favourite themes when there are any.
- */
-async function demoWordFor(level: string, themes: string[] = []): Promise<string | null> {
-  try {
-    const today = await getTodayActivity();
-    if (today?.difficulty === level && (themes.length === 0 || themes.includes(today.theme))) return today.id;
-    const words = (await getActivitiesByFilters(undefined, level)).filter((a) => a.id && a.frenchWord);
-    if (words.length === 0) return today?.id ?? null;
-    const liked = words.filter((a) => themes.includes(a.theme));
-    const pool = liked.length > 0 ? liked : words;
-    if (liked.length === 0 && today?.difficulty === level) return today.id;
-    const day = Math.floor(Date.now() / 86_400_000);
-    return pool.sort((a, b) => a.id.localeCompare(b.id))[day % pool.length].id;
-  } catch {
-    return null;
-  }
 }
 
 /**
@@ -300,7 +280,7 @@ export async function startFirstWord(formData: FormData): Promise<void> {
     }
   }
 
-  const wordId = level ? await demoWordFor(level, themes) : null;
+  const wordId = level ? await firstWordFor(level, themes) : null;
   redirect(wordId ? `/app/activity?id=${encodeURIComponent(wordId)}` : '/app');
 }
 
