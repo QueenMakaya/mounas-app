@@ -137,3 +137,15 @@ Liste vivante des améliorations demandées. On coche quand c'est fait (avec la 
 - [x] **ARAIGNÉE sans comptine** : ce n'était pas le téléphone, la fiche Airtable (recJyQZ0LydXB7hDn) n'avait ni
   « Song title » ni « Song lyrics ». Comptine « L'araignée tisse sa toile » ajoutée dans Airtable (avec Anansi,
   l'araignée des contes akan) ; il reste à l'enregistrer : n° 156 dans docs/voix/comptines.md.
+
+## 30 novembre 2026 (après l'Abidjan Week-end Expo)
+
+- [ ] **Plusieurs enfants dans une même famille** : un compte parent peut avoir plus d'un enfant.
+  - au début de l'app, le parent **choisit l'enfant** qui joue (prénom, petite icône) ;
+  - un bouton **« Ajouter un enfant »** pour en créer un de plus ;
+  - chaque enfant a **ses propres progrès** (mots, niveau, calcul, missions, échecs) : aujourd'hui tout est rangé
+    par email (1 ligne Familles = 1 parent, une seule « Progression »), donc il faut séparer les progrès par enfant,
+    sur l'appareil et dans Airtable ;
+  - **un prix pour l'enfant en plus** à afficher (montant à confirmer par Pam). Prix actuels : 10 $/mois (Stripe),
+    30 000 FCFA/an (offre Abidjan).
+- [ ] **Autres changements notés après l'Expo** : liste à retrouver avec Pam.
