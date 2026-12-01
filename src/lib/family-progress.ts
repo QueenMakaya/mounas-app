@@ -9,6 +9,15 @@
  *   - Journal (AIRTABLE_JOURNAL_TABLE): one row per word done on a day and
  *     per mission tried, linked to the family.
  *
+ *   - Enfants (AIRTABLE_CHILDREN_TABLE): one row per child once a family
+ *     has several, linked to the family, with the same summary. The first
+ *     child's progress stays in the family's row, as before several children
+ *     existed (nothing to migrate); the other children's "Progression" is in
+ *     their own row. Who the children are (first name, animal) is kept inside
+ *     the family's "Progression" JSON, under `children`.
+ *     Without that table the app still works: the first child syncs as
+ *     before, the others keep their progress on the device.
+ *
  * Like src/lib/signups.ts, secrets are read at call-time so the app builds
  * and runs without them: progress then simply stays on the device.
  * The token needs data.records:write on the base.
@@ -18,15 +27,18 @@ import { airtableToken } from '@/lib/airtable-token';
 import { getMissions } from '@/lib/missions';
 import { LEVELS, levelById, timeText } from '@/lib/calcul';
 import { mergeSnapshots, parseSnapshot, streakOf, type ProgressEvent, type Snapshot } from '@/lib/progress-snapshot';
+import { avatarOf, capChildren, FIRST_CHILD, mergeChildren, parseChildren, sameChildren, type Child } from '@/lib/children-registry';
 
 // Addressed by id, like the Signups table: survives a rename.
 const DEFAULT_FAMILIES_TABLE = 'tblAh28wOZWpJgLjV';
 const DEFAULT_JOURNAL_TABLE = 'tblhn12RHOb2iV2bC';
+// By name until the table exists in the base (see docs/plusieurs-enfants.md).
+const DEFAULT_CHILDREN_TABLE = 'Enfants';
 
 /** Older day-by-day entries are dropped from the snapshot (the Journal keeps them). */
 const KEEP_COMPLETED_DAYS = 45;
 
-type Config = { url: (table: string) => string; headers: Record<string, string>; families: string; journal: string };
+type Config = { url: (table: string) => string; headers: Record<string, string>; families: string; journal: string; children: string };
 
 let warned = false;
 
@@ -45,6 +57,7 @@ function config(): Config | null {
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     families: process.env.AIRTABLE_FAMILIES_TABLE || DEFAULT_FAMILIES_TABLE,
     journal: process.env.AIRTABLE_JOURNAL_TABLE || DEFAULT_JOURNAL_TABLE,
+    children: process.env.AIRTABLE_CHILDREN_TABLE || DEFAULT_CHILDREN_TABLE,
   };
 }
 
@@ -75,6 +88,78 @@ function storedSnapshot(record: FamilyRecord | null): Snapshot {
     console.error('[progress] unreadable Progression JSON on', record?.id);
     return parseSnapshot(null);
   }
+}
+
+const quoted = (v: string) => `'${v.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+
+/** The family's children, kept next to the first child's progress. */
+function storedChildren(record: FamilyRecord | null): Child[] {
+  const raw = record?.fields.Progression;
+  if (typeof raw !== 'string' || !raw) return [];
+  try {
+    return parseChildren(JSON.parse(raw)?.children);
+  } catch {
+    return [];
+  }
+}
+
+async function findChild(cfg: Config, email: string, childId: string): Promise<FamilyRecord | null> {
+  const formula = `AND(LOWER({Email}) = ${quoted(email.toLowerCase())}, {ID enfant} = ${quoted(childId)})`;
+  const url = `${cfg.url(cfg.children)}?maxRecords=1&filterByFormula=${encodeURIComponent(formula)}`;
+  const { records } = await airtable<{ records: FamilyRecord[] }>(url, { headers: cfg.headers });
+  return records[0] ?? null;
+}
+
+/** What Pam reads at a glance, for a family (its first child) or for one child. */
+function summaryFields(s: Snapshot, today: string): Record<string, unknown> {
+  return {
+    'Jours actifs': s.days.length,
+    Série: streakOf(s.days, today),
+    'Mots appris': s.learned.length,
+    'Lus seul': s.learned.filter((w) => w.readAlone).length,
+    'Missions réussies': Object.values(s.missions).filter((m) => m.solved).length,
+    'Derniers mots': [...s.learned]
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 10)
+      .map((w) => `${w.word} (${w.date})`)
+      .join('\n'),
+    ...calculFields(s.calcul),
+  };
+}
+
+/** One child's row in Enfants; `progression`: the row also holds the child's saved progress. */
+async function saveChildRow(
+  cfg: Config,
+  row: FamilyRecord | null,
+  family: { id: string; email: string },
+  child: Child,
+  snapshot: Snapshot,
+  today: string,
+  progression: boolean,
+): Promise<void> {
+  const fields: Record<string, unknown> = {
+    Enfant: `${child.name || 'Enfant'} · ${family.email}`,
+    Prénom: child.name,
+    Famille: [family.id],
+    Email: family.email,
+    'ID enfant': child.id,
+    Animal: avatarOf(child.avatar).label,
+    'Dernière visite': new Date().toISOString(),
+    ...summaryFields(snapshot, today),
+    ...(progression ? { Progression: JSON.stringify(snapshot) } : {}),
+  };
+  if (row) {
+    await airtable(`${cfg.url(cfg.children)}/${row.id}`, { method: 'PATCH', headers: cfg.headers, body: JSON.stringify({ fields, typecast: true }) });
+  } else {
+    await airtable(cfg.url(cfg.children), { method: 'POST', headers: cfg.headers, body: JSON.stringify({ records: [{ fields }], typecast: true }) });
+  }
+}
+
+let warnedChildren = false;
+function warnChildren(error: unknown): void {
+  if (warnedChildren) return;
+  warnedChildren = true;
+  console.warn('[progress] the Enfants table is missing or incomplete: the other children stay on the device.', error);
 }
 
 const daysAgo = (today: string, n: number) => {
@@ -124,12 +209,26 @@ function calculFields(c: Snapshot['calcul']): Record<string, unknown> {
   };
 }
 
-/** The progress saved for this parent; null when Airtable isn't set up or can't be reached. */
-export async function loadProgress(email: string): Promise<Snapshot | null> {
+/** What the account holds: the family's children, and one child's progress (null when it can't be read). */
+export type Saved = { children: Child[]; snapshot: Snapshot | null };
+
+/** The children and the progress saved for `childId`; null when Airtable isn't set up or can't be reached. */
+export async function loadProgress(email: string, childId: string = FIRST_CHILD): Promise<Saved | null> {
   const cfg = config();
   if (!cfg) return null;
   try {
-    return storedSnapshot(await findFamily(cfg, email));
+    const family = await findFamily(cfg, email);
+    const children = storedChildren(family);
+    if (childId === FIRST_CHILD) return { children, snapshot: storedSnapshot(family) };
+    // A child the account hasn't heard of yet (just added on this device): nothing saved,
+    // and the device may send. Saving is what registers the child, within the limit.
+    if (!children.some((c) => c.id === childId)) return { children, snapshot: parseSnapshot(null) };
+    try {
+      return { children, snapshot: storedSnapshot(await findChild(cfg, email, childId)) };
+    } catch (error) {
+      warnChildren(error);
+      return { children, snapshot: null };
+    }
   } catch (error) {
     console.error('[progress] load failed:', error);
     return null;
@@ -137,69 +236,112 @@ export async function loadProgress(email: string): Promise<Snapshot | null> {
 }
 
 /**
- * Merges what the device sends into what is saved, saves it, logs what's new
- * in the Journal, and returns the merged progress (null on failure).
+ * Merges what the device sends into what is saved for `childId`, saves it,
+ * logs what's new in the Journal, and returns the family's children with the
+ * merged progress. Null on failure; `snapshot` null when this child's
+ * progress can't be saved (unknown child, no Enfants table): it then stays
+ * on the device.
  */
-export async function saveProgress(email: string, customerId: string, incoming: Snapshot, today: string): Promise<Snapshot | null> {
+export async function saveProgress(
+  email: string,
+  customerId: string,
+  incoming: Snapshot,
+  today: string,
+  childId: string = FIRST_CHILD,
+  incomingChildren: Child[] = [],
+): Promise<Saved | null> {
   const cfg = config();
   if (!cfg) return null;
   try {
     const record = await findFamily(cfg, email);
-    const stored = storedSnapshot(record);
+    const before = storedChildren(record);
+    const children = capChildren(mergeChildren(before, incomingChildren));
+    const child = children.find((c) => c.id === childId);
+    const several = children.length > 1;
     const keepFrom = daysAgo(today, KEEP_COMPLETED_DAYS);
-    const merged = mergeSnapshots(stored, incoming);
-    merged.completed = merged.completed.filter((k) => k.slice(k.lastIndexOf('_') + 1) >= keepFrom);
-    const events = newEvents(stored, merged, daysAgo(today, KEEP_COMPLETED_DAYS - 5));
-
+    const since = daysAgo(today, KEEP_COMPLETED_DAYS - 5);
     const now = new Date().toISOString();
-    const fields: Record<string, unknown> = {
-      Email: email,
-      'Client Stripe': customerId,
-      'Dernière visite': now,
-      'Jours actifs': merged.days.length,
-      Série: streakOf(merged.days, today),
-      'Mots appris': merged.learned.length,
-      'Lus seul': merged.learned.filter((w) => w.readAlone).length,
-      'Missions réussies': Object.values(merged.missions).filter((m) => m.solved).length,
-      'Derniers mots': [...merged.learned]
-        .sort((a, b) => b.date.localeCompare(a.date))
-        .slice(0, 10)
-        .map((w) => `${w.word} (${w.date})`)
-        .join('\n'),
-      ...calculFields(merged.calcul),
-      Progression: JSON.stringify(merged),
-    };
-    if (!record) fields['Première visite'] = now;
-
-    const saved = record
-      ? await airtable<FamilyRecord>(`${cfg.url(cfg.families)}/${record.id}`, {
-          method: 'PATCH',
+    const withChildren = (s: Snapshot) => JSON.stringify(children.length ? { ...s, children } : s);
+    const createFamily = async (fields: Record<string, unknown>) =>
+      (
+        await airtable<{ records: FamilyRecord[] }>(cfg.url(cfg.families), {
+          method: 'POST',
           headers: cfg.headers,
-          body: JSON.stringify({ fields, typecast: true }),
+          body: JSON.stringify({ records: [{ fields: { ...fields, 'Première visite': now } }], typecast: true }),
         })
-      : (
-          await airtable<{ records: FamilyRecord[] }>(cfg.url(cfg.families), {
-            method: 'POST',
-            headers: cfg.headers,
-            body: JSON.stringify({ records: [{ fields }], typecast: true }),
-          })
-        ).records[0];
+      ).records[0];
+    const patchFamily = (id: string, fields: Record<string, unknown>) =>
+      airtable<FamilyRecord>(`${cfg.url(cfg.families)}/${id}`, { method: 'PATCH', headers: cfg.headers, body: JSON.stringify({ fields, typecast: true }) });
 
-    if (events.length) await logEvents(cfg, saved.id, email, events);
-    return merged;
+    // ── The first child: in the family's row, exactly as before several children. ──
+    if (childId === FIRST_CHILD) {
+      const stored = storedSnapshot(record);
+      const merged = mergeSnapshots(stored, incoming);
+      merged.completed = merged.completed.filter((k) => k.slice(k.lastIndexOf('_') + 1) >= keepFrom);
+      const events = newEvents(stored, merged, since);
+      const fields: Record<string, unknown> = {
+        Email: email,
+        'Client Stripe': customerId,
+        'Dernière visite': now,
+        ...summaryFields(merged, today),
+        Progression: withChildren(merged),
+      };
+      const saved = record ? await patchFamily(record.id, fields) : await createFamily(fields);
+      if (events.length) await logEvents(cfg, saved.id, email, events, several ? child?.name : '');
+      // With several children, Pam reads each of them in Enfants: the first one too.
+      if (several && child) {
+        try {
+          await saveChildRow(cfg, await findChild(cfg, email, childId), { id: saved.id, email }, child, merged, today, false);
+        } catch (error) {
+          warnChildren(error);
+        }
+      }
+      return { children, snapshot: merged };
+    }
+
+    // ── Another child: who they are goes in the family's row, what they did in their own. ──
+    const base = { Email: email, 'Client Stripe': customerId, 'Dernière visite': now };
+    const family = !record
+      ? await createFamily({ ...base, Progression: withChildren(parseSnapshot(null)) })
+      : sameChildren(before, children)
+        ? await patchFamily(record.id, base)
+        : await patchFamily(record.id, { ...base, Progression: withChildren(storedSnapshot(record)) });
+    try {
+      // The family just got another child (or a new first name): the first
+      // child's line in Enfants is written now, not only when they next play.
+      const first = children.find((c) => c.id === FIRST_CHILD);
+      if (first && several && !sameChildren(before, children)) {
+        await saveChildRow(cfg, await findChild(cfg, email, FIRST_CHILD), { id: family.id, email }, first, storedSnapshot(record), today, false);
+      }
+      // Not one of the family's MAX_CHILDREN children: its progress stays on the device.
+      if (!child) return { children, snapshot: null };
+      const row = await findChild(cfg, email, childId);
+      const stored = storedSnapshot(row);
+      const merged = mergeSnapshots(stored, incoming);
+      merged.completed = merged.completed.filter((k) => k.slice(k.lastIndexOf('_') + 1) >= keepFrom);
+      await saveChildRow(cfg, row, { id: family.id, email }, child, merged, today, true);
+      const events = newEvents(stored, merged, since);
+      if (events.length) await logEvents(cfg, family.id, email, events, child.name);
+      return { children, snapshot: merged };
+    } catch (error) {
+      warnChildren(error);
+      return { children, snapshot: null };
+    }
   } catch (error) {
     console.error('[progress] save failed:', error);
     return null;
   }
 }
 
-async function logEvents(cfg: Config, familyId: string, email: string, events: ProgressEvent[]): Promise<void> {
+/** `childName`: who did it, written after the word once the family has several children. */
+async function logEvents(cfg: Config, familyId: string, email: string, events: ProgressEvent[], childName = ''): Promise<void> {
+  const by = childName ? ` · ${childName}` : '';
   const titles = events.some((e) => e.kind === 'mission')
     ? new Map((await getMissions()).map((m) => [m.id, m.title]))
     : new Map<string, string>();
   const rows = events.map((e) => ({
     fields: {
-      Quoi: e.kind === 'mot' ? e.label : titles.get(e.id) || 'Mission',
+      Quoi: `${e.kind === 'mot' ? e.label : titles.get(e.id) || 'Mission'}${by}`,
       Famille: [familyId],
       Email: email,
       Type: e.kind === 'mot' ? 'Mot' : 'Mission',

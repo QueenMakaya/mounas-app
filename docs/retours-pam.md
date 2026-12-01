@@ -137,3 +137,12 @@ Liste vivante des améliorations demandées. On coche quand c'est fait (avec la 
 - [x] **ARAIGNÉE sans comptine** : ce n'était pas le téléphone, la fiche Airtable (recJyQZ0LydXB7hDn) n'avait ni
   « Song title » ni « Song lyrics ». Comptine « L'araignée tisse sa toile » ajoutée dans Airtable (avec Anansi,
   l'araignée des contes akan) ; il reste à l'enregistrer : n° 156 dans docs/voix/comptines.md.
+
+## 1er décembre 2026
+
+- [x] **Plusieurs enfants par famille** (décision du 19 novembre : un prix par famille, jusqu'à 4 enfants). Écran « Qui joue ? »
+  à l'ouverture, progrès séparés par enfant, ajout d'un enfant depuis « Mon compte » derrière le verrou parent avec le
+  questionnaire court. Les familles d'avant gardent tout : leurs progrès deviennent ceux du premier enfant.
+  Détail, tests et limites : docs/plusieurs-enfants.md.
+- [ ] **Airtable : table « Enfants » à créer** (liste des champs dans docs/plusieurs-enfants.md). Sans elle, les progrès
+  du 2e, 3e et 4e enfant restent sur l'appareil.

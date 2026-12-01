@@ -7,6 +7,7 @@ import AppSections from '@/components/app/AppSections';
 import { getSession } from '@/lib/auth';
 import { isDemo } from '@/lib/demo';
 import DemoBanner from '@/components/app/DemoBanner';
+import WhoPlays from '@/components/app/WhoPlays';
 
 // Andika was designed for children learning to read (single-storey "a",
 // clear b/d/p/q). Playwrite FR Trad is the French school cursive taught in
@@ -56,6 +57,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <AppSections />
       <NavTracker />
       {member && !demo && <ProgressSync />}
+      {/* « Qui joue ? », for a family with several children (src/lib/children.ts). */}
+      <WhoPlays />
       {children}
     </div>
   );

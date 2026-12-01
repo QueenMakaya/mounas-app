@@ -15,10 +15,10 @@ import KidIcon from '@/components/app/kid/KidIcon';
 const HOLD_MS = 3000;
 const NUMBER_WORDS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'];
 
-type Choice = { label: string; seven: boolean };
+export type Choice = { label: string; seven: boolean };
 
 // Built when the check opens (in an event handler, so random is fine).
-function sevenChoices(): Choice[] {
+export function sevenChoices(): Choice[] {
   const asText = (n: number) => (Math.random() < 0.5 ? String(n) : NUMBER_WORDS[n]);
   const others = [1, 2, 3, 4, 5, 6, 8, 9].sort(() => Math.random() - 0.5).slice(0, 3);
   const all = [{ label: asText(7), seven: true }, ...others.map((n) => ({ label: asText(n), seven: false }))];

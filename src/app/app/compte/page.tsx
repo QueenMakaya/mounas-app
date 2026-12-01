@@ -3,6 +3,7 @@ import { endDemo, logout, openBillingPortal } from '@/app/auth-actions';
 import { requireSession } from '@/lib/auth';
 import { STRIPE_PAYMENT_LINK } from '@/lib/config';
 import { isDemo } from '@/lib/demo';
+import ChildrenManager from '@/components/account/ChildrenManager';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,6 +58,8 @@ export default async function ComptePage({ searchParams }: { searchParams: Promi
             L&apos;espace abonnement n&apos;est pas disponible pour le moment. Réessaie dans un instant.
           </p>
         )}
+
+        <ChildrenManager />
 
         <div className="mt-8 grid gap-3">
           <form action={openBillingPortal}>

@@ -16,9 +16,12 @@ export const metadata: Metadata = {
  * Full screen on purpose, without the site menu: one question at a time, and
  * nothing else to tap.
  */
-export default async function CommencerPage() {
+export default async function CommencerPage({ searchParams }: { searchParams: Promise<{ enfant?: string }> }) {
   const session = await getSession();
   const access: Access = !session ? 'free' : isDemo(session) ? 'demo' : 'member';
+  // From Mon compte, « + Ajouter un enfant »: the answers start a new child
+  // instead of replacing the profile of the one who plays (members only).
+  const newChild = access === 'member' && (await searchParams).enfant === 'nouveau';
 
-  return <OnboardingFlow access={access} />;
+  return <OnboardingFlow access={access} newChild={newChild} />;
 }

@@ -28,6 +28,8 @@ import {
   type Choice,
   type ChildProfile,
 } from '@/lib/onboarding';
+import { addChild, answerWho, useChildren } from '@/lib/children';
+import { MAX_CHILDREN } from '@/lib/children-registry';
 
 /*
  * /commencer: the getting-started questionnaire. Straight to the questions,
@@ -47,7 +49,11 @@ const stepsFor = (age: string): Step[] =>
 /** How the visitor arrives: decides what is offered next to the last button. */
 export type Access = 'member' | 'demo' | 'free';
 
-export default function OnboardingFlow({ access }: { access: Access }) {
+export default function OnboardingFlow({ access, newChild = false }: { access: Access; newChild?: boolean }) {
+  // Adding a child (from Mon compte): refused once the family has MAX_CHILDREN.
+  const family = useChildren();
+  const [added, setAdded] = useState(false);
+  const familyFull = newChild && !added && family.list.length >= MAX_CHILDREN;
   const [index, setIndex] = useState(0);
   const expo = useExpoVisit();
   const [profile, setProfile] = useState<ChildProfile>(EMPTY_PROFILE);
@@ -102,11 +108,19 @@ export default function OnboardingFlow({ access }: { access: Access }) {
   const liked = INTEREST_CHOICES.filter((c) => profile.interests.includes(c.value));
 
   const finished = useRef(false);
-  const finish = () => {
+  /** False when the new child could not be created: nothing is saved then. */
+  const finish = (): boolean => {
+    if (newChild && !added) {
+      // The new child becomes the one who plays, with nothing done yet: the
+      // answers below are saved as theirs, the other children keep their own.
+      if (!addChild(name)) return false;
+      setAdded(true);
+      answerWho();
+    }
     saveProfile(finalProfile);
     track('Questionnaire terminé');
     // The answers, never the first name (src/lib/funnel-log.ts keeps only known choices).
-    if (finished.current) return;
+    if (finished.current) return true;
     finished.current = true;
     sendFunnelStep({
       event: 'finish',
@@ -117,7 +131,22 @@ export default function OnboardingFlow({ access }: { access: Access }) {
       chess: finalProfile.chess,
       interests: finalProfile.interests,
     });
+    return true;
   };
+
+  if (familyFull) {
+    return (
+      <main className="flex min-h-dvh flex-1 flex-col items-center justify-center bg-cream px-6 text-center font-body text-ink">
+        <h1 className="font-display text-3xl font-bold">La famille est au complet</h1>
+        <p className="mt-2 max-w-sm text-ink-soft">
+          Tu as déjà {MAX_CHILDREN} enfants : c’est le maximum pour un abonnement.
+        </p>
+        <Link href="/app/compte" className="mt-6 flex min-h-12 items-center rounded-full bg-ink px-6 font-extrabold text-cream">
+          Retour à Mon compte
+        </Link>
+      </main>
+    );
+  }
 
   return (
     <main ref={top} className="flex min-h-dvh flex-1 flex-col bg-cream font-body text-ink">
@@ -152,7 +181,7 @@ export default function OnboardingFlow({ access }: { access: Access }) {
             />
           </div>
           <Link
-            href="/"
+            href={newChild ? '/app/compte' : '/'}
             aria-label="Quitter"
             className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-lg font-bold text-ink-soft hover:bg-sand"
           >
@@ -175,7 +204,14 @@ export default function OnboardingFlow({ access }: { access: Access }) {
             <div className="flex justify-center">
               <MounasLogo href={null} variant="wordmark" height={34} />
             </div>
-            <Question title="Comment s’appelle ton enfant ?" sub="Quelques questions, et son premier mot est prêt, à son niveau. Rien à télécharger." />
+            <Question
+              title={newChild ? 'Comment s’appelle cet enfant ?' : 'Comment s’appelle ton enfant ?'}
+              sub={
+                newChild
+                  ? 'Quelques questions, et son premier mot est prêt, à son niveau. Les autres enfants gardent leurs progrès.'
+                  : 'Quelques questions, et son premier mot est prêt, à son niveau. Rien à télécharger.'
+              }
+            />
             <label htmlFor="child-name" className="sr-only">
               Prénom de l’enfant
             </label>
@@ -337,7 +373,12 @@ export default function OnboardingFlow({ access }: { access: Access }) {
               </form>
             ) : (
             <Footer>
-              <form action={startFirstWord} onSubmit={finish}>
+              <form
+                action={startFirstWord}
+                onSubmit={(e) => {
+                  if (!finish()) e.preventDefault();
+                }}
+              >
                 <input type="hidden" name="level" value={levelValue} />
                 <input type="hidden" name="themes" value={themesFor(profile.interests).join('|')} />
                 <Submit>Découvrir son premier mot</Submit>
