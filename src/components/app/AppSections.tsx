@@ -3,17 +3,19 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import PieceIcon from '@/components/app/echecs/PieceIcon';
+import BookIcon from '@/components/app/lire/BookIcon';
 
 /*
  * The app's sections, always one tap away: a row of big picture buttons at
  * the top of every app screen, so nobody has to scroll or search to find the
- * dictation, the calculations or the missions. The same pictures as on the
+ * dictation, the reading, the calculations or the missions. The same pictures as on the
  * home page cards. Hidden during the word itself (/app/activity), which has
  * its own steps and, in child mode, must not let the child wander off.
  */
 
 const SECTIONS = [
   { href: '/app', label: 'Mot du jour', icon: '✨', tint: '#FDECEE', match: (p: string) => p === '/app' || p.startsWith('/app/select') },
+  { href: '/app/lire', label: 'Lire', icon: 'livre', tint: '#FEF3E2' },
   { href: '/app/dictee', label: 'Dictée', icon: '📒', tint: '#E3F8F5' },
   { href: '/app/calcul', label: 'Calcul', icon: '1+2', tint: '#F1E9F8' },
   { href: '/app/missions', label: 'Missions', icon: '🧩', tint: '#FEF3E2' },
@@ -40,7 +42,7 @@ export default function AppSections() {
 
   return (
     <nav aria-label="Les rubriques de l’app" className="border-b border-ink/5 bg-cream">
-      <ul className="mx-auto grid max-w-xl grid-cols-6 gap-1 px-2 py-2.5 sm:gap-2 sm:px-6">
+      <ul className="mx-auto grid max-w-2xl grid-cols-7 gap-0.5 px-1.5 py-2.5 sm:gap-2 sm:px-6">
         {SECTIONS.map((s) => {
           const active = s.match ? s.match(pathname) : pathname === s.href || pathname.startsWith(`${s.href}/`);
           return (
@@ -48,11 +50,13 @@ export default function AppSections() {
               <Link
                 href={s.href}
                 aria-current={active ? 'page' : undefined}
-                className={`flex flex-col items-center gap-1 rounded-2xl px-1 py-1.5 transition-colors ${active ? 'bg-white shadow-sm ring-2 ring-ink/80' : 'hover:bg-white/70'}`}
+                className={`flex flex-col items-center gap-1 rounded-2xl px-0.5 py-1.5 transition-colors ${active ? 'bg-white shadow-sm ring-2 ring-ink/80' : 'hover:bg-white/70'}`}
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl text-2xl sm:h-12 sm:w-12" style={{ backgroundColor: s.tint }}>
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl text-xl sm:h-12 sm:w-12 sm:text-2xl" style={{ backgroundColor: s.tint }}>
                   {s.icon === '1+2' ? (
                     <CalculIcon className="text-lg" />
+                  ) : s.icon === 'livre' ? (
+                    <BookIcon className="h-8 w-8" />
                   ) : s.icon === '♚' ? (
                     <PieceIcon kind="k" camp="l" className="h-9 w-9" />
                   ) : (
