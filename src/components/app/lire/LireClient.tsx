@@ -170,9 +170,8 @@ function Hunt({ word, syllables }: { word: string; syllables: string }) {
 function Reader({ title, sentence, next, nextLabel }: { title: string; sentence: ReadSentence; next?: () => void; nextLabel: string }) {
   const [done, setDone] = useState(false);
   return (
-    <section className="mt-4 rounded-[28px] bg-white p-5 ring-1 ring-ink/5 sm:p-8">
+    <section className="mt-4 rounded-[28px] bg-white px-2 py-5 ring-1 ring-ink/5 sm:p-8">
       <p className="text-center text-xs font-extrabold uppercase tracking-[0.18em] text-mpurple">{title}</p>
-      <p className="mt-1 text-center text-sm font-bold text-ink-soft">Glisse le rond sous chaque mot</p>
       <div className="mt-6">
         <SentenceSlider key={sentence.id} sentence={sentence} onDone={() => setDone(true)} />
       </div>
