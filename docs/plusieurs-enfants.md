@@ -18,9 +18,9 @@ Pas encore possible : **retirer un enfant** (pour ne jamais effacer des progrès
 - **Dans le compte** : le premier enfant reste dans la ligne « Familles », comme avant. La liste des enfants (prénom, animal) est gardée dans le champ « Progression » de cette ligne. Chaque autre enfant a sa ligne dans une nouvelle table « Enfants » (`src/lib/family-progress.ts`).
 - **Journal** : quand la famille a plusieurs enfants, « Quoi » devient « LUNE · Koffi ».
 
-## Airtable : ce qu'il faut ajouter (rien n'a été modifié dans la base)
+## Airtable : ce qui a été ajouté
 
-Une **nouvelle table « Enfants »** dans la base *LES MOUNAS — App*. Pourquoi : voir les progrès de chaque enfant, et garder ceux du 2e, 3e et 4e enfant d'un appareil à l'autre.
+Le 1er décembre 2026, avec l'accord de Pam : une **nouvelle table « Enfants »** (`tbltILkTYp5LtGt2o`) dans la base *LES MOUNAS — App*. Pourquoi : voir les progrès de chaque enfant, et garder ceux du 2e, 3e et 4e enfant d'un appareil à l'autre. Le lien « Famille » a fait apparaître, automatiquement, une colonne de lien retour dans « Familles » (les enfants de la famille). Rien d'autre n'a changé dans la base.
 
 | Champ | Type | Sert à |
 |---|---|---|
@@ -42,9 +42,9 @@ Une **nouvelle table « Enfants »** dans la base *LES MOUNAS — App*. Pourquoi
 | Calcul · derniers jours | Texte long | |
 | Progression | Texte long | Sauvegarde lue par l'app. Ne pas modifier. |
 
-Les noms doivent être exactement ceux-là (l'app écrit ces noms). Aucune colonne nouvelle dans « Familles » ni dans « Journal ».
+Ne pas renommer ces champs : l'app écrit exactement ces noms. Aucune colonne nouvelle dans « Journal ».
 
-**Tant que la table n'existe pas**, l'app marche quand même : le premier enfant se synchronise comme aujourd'hui, la liste des enfants suit le compte, et les progrès des autres enfants restent sur l'appareil où ils jouent.
+**Si la table manque ou qu'un champ est renommé**, l'app marche quand même : le premier enfant se synchronise comme aujourd'hui, la liste des enfants suit le compte, et les progrès des autres enfants restent sur l'appareil où ils jouent.
 
 À noter pour les rapports : dans « Familles », les colonnes « Mots appris », « Série »… restent celles du **premier enfant**. Avec plusieurs enfants, le détail de chacun (le premier aussi) se lit dans « Enfants ».
 
@@ -62,7 +62,7 @@ Dans un vrai navigateur (largeur téléphone), avec un faux Airtable local à la
 
 ## Pas vérifié
 
-- **Avec le vrai Airtable** (pas de clé ici) : la table « Enfants » n'existe pas encore, et le format exact des champs n'a été testé que contre le faux.
+- **Avec le vrai Airtable** (pas de clé ici) : la table « Enfants » existe, mais l'app n'y a encore rien écrit ; le format des champs n'a été testé que contre le faux. À regarder dès qu'une première famille ajoute un enfant.
 - **« L'enfant fait un mot »** a été simulé en écrivant ce que l'app écrit à la fin d'un mot, parce que le serveur de test n'avait pas les mots. Le parcours du mot lui-même n'a pas changé.
 - **La démo** : le code de la démo n'est pas touché et « Mon compte » en démo ne propose pas d'ajouter un enfant, mais je n'ai pas lancé une démo dans le navigateur.
 - **Sur un vrai téléphone ou une vraie tablette.**

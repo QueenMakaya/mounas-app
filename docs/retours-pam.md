@@ -144,5 +144,5 @@ Liste vivante des améliorations demandées. On coche quand c'est fait (avec la 
   à l'ouverture, progrès séparés par enfant, ajout d'un enfant depuis « Mon compte » derrière le verrou parent avec le
   questionnaire court. Les familles d'avant gardent tout : leurs progrès deviennent ceux du premier enfant.
   Détail, tests et limites : docs/plusieurs-enfants.md.
-- [ ] **Airtable : table « Enfants » à créer** (liste des champs dans docs/plusieurs-enfants.md). Sans elle, les progrès
-  du 2e, 3e et 4e enfant restent sur l'appareil.
+- [x] **Airtable : table « Enfants » créée** (17 champs, liste dans docs/plusieurs-enfants.md). À vérifier avec une vraie
+  famille : l'app n'y a encore rien écrit.

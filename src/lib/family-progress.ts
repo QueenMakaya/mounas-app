@@ -32,8 +32,8 @@ import { avatarOf, capChildren, FIRST_CHILD, mergeChildren, parseChildren, sameC
 // Addressed by id, like the Signups table: survives a rename.
 const DEFAULT_FAMILIES_TABLE = 'tblAh28wOZWpJgLjV';
 const DEFAULT_JOURNAL_TABLE = 'tblhn12RHOb2iV2bC';
-// By name until the table exists in the base (see docs/plusieurs-enfants.md).
-const DEFAULT_CHILDREN_TABLE = 'Enfants';
+// « Enfants », created on 1 Dec. 2026 (see docs/plusieurs-enfants.md).
+const DEFAULT_CHILDREN_TABLE = 'tbltILkTYp5LtGt2o';
 
 /** Older day-by-day entries are dropped from the snapshot (the Journal keeps them). */
 const KEEP_COMPLETED_DAYS = 45;
