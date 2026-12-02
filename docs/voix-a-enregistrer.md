@@ -61,6 +61,9 @@ Texte complet : [`docs/voix/missions.md`](voix/missions.md).
 
 Texte complet : [`docs/voix/phrases-exemple.md`](voix/phrases-exemple.md).
 
+Ces phrases sont aussi lues dans **Je lis** (`/app/lire`) : à la fin de la barre, l'app relit toute la phrase.
+Tant qu'elles ne sont pas enregistrées, c'est la voix du navigateur. Les mots, eux, sont déjà ta voix quand ils sont dans Airtable.
+
 ## 6. Les comptines (156 comptines, 722 lignes, environ 40 min)
 
 Texte complet : [`docs/voix/comptines.md`](voix/comptines.md). L'app les lit ligne par ligne : lis-les une ligne à la fois.

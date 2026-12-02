@@ -8,6 +8,7 @@ import ChildStart from '@/components/app/kid/ChildStart';
 import { HomeGreeting, StartPrompt } from '@/components/app/HomeGreeting';
 import { CalculIcon } from '@/components/app/AppSections';
 import PieceIcon from '@/components/app/echecs/PieceIcon';
+import BookIcon from '@/components/app/lire/BookIcon';
 
 export const dynamic = 'force-dynamic';
 
@@ -128,6 +129,22 @@ export default async function HomePage() {
             <span className="flex-1">
               <span className="block font-extrabold text-ink">Leçon spéciale : le Y</span>
               <span className="block text-sm text-ink-soft">Stylo, yeux, joyeux : 3 façons de le lire</span>
+            </span>
+            <span aria-hidden="true" className="text-xl text-ink transition-transform group-hover:translate-x-1">→</span>
+          </Link>
+          <Link
+            href="/app/lire"
+            className="group flex items-center gap-4 rounded-3xl bg-white p-4 ring-1 ring-ink/5 transition-colors hover:bg-sand"
+          >
+            <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-[#FEF3E2]" aria-hidden="true">
+              <BookIcon className="h-10 w-10" />
+            </span>
+            <span className="flex-1">
+              <span className="block font-extrabold text-ink">
+                Je lis avec Mounas
+                <span className="ml-1.5 inline-block rounded-full bg-mamber px-2 py-0.5 align-middle font-body text-[11px] font-extrabold uppercase tracking-wider text-ink">Nouveau</span>
+              </span>
+              <span className="block text-sm text-ink-soft">La phrase du jour, mot après mot, et une phrase de ton livre du soir</span>
             </span>
             <span aria-hidden="true" className="text-xl text-ink transition-transform group-hover:translate-x-1">→</span>
           </Link>
