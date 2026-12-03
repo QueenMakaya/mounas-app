@@ -1,6 +1,6 @@
 # Voix à enregistrer · « Le fleuve du soir » (méditation avant le dodo)
 
-Vidéo YouTube 16:9, environ 8 min 30, à regarder le soir, lumière baissée. Le décor : le grand fleuve au coucher du soleil,
+Vidéo YouTube 16:9, environ 8 min, à regarder le soir, lumière baissée. Le décor : le grand fleuve au coucher du soleil,
 puis la nuit. Maman éléphant qui respire, la feuille de bananier que le fleuve emporte, le tisserin qui tresse son nid,
 la tortue, le baobab, les lucioles, la pirogue, l'hippopotame, le hibou, et Amara qui s'endort sous son pagne.
 Musique très douce (sanza et nappes lentes) du début à la fin.
