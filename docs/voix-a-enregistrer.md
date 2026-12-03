@@ -71,6 +71,12 @@ La n° 156, ARAIGNÉE, a été ajoutée le 23 nov. (à la fin du fichier).
 
 ---
 
+## 6 bis. Vidéo « L'alphabet des sons » (104 répliques, environ 10 min)
+
+Texte complet : [`docs/voix/alphabet-des-sons.md`](voix/alphabet-des-sons.md). Le script et les dessins sont prêts, il ne manque que ta voix (la vidéo se monte dessus).
+
+---
+
 ## 7. À réécouter, et à refaire si tu n'aimes pas
 
 - les sons **e, é, è** : très courts (environ 0,4 s) ;
