@@ -77,6 +77,12 @@ Texte complet : [`docs/voix/alphabet-des-sons.md`](voix/alphabet-des-sons.md). L
 
 ---
 
+## 6 ter. Vidéo « Le fleuve du soir », méditation avant le dodo (45 répliques, environ 8 min)
+
+Texte complet : [`docs/voix/meditation-du-soir.md`](voix/meditation-du-soir.md). Voix du soir, lente et douce. Le script et les dessins sont prêts, il ne manque que ta voix.
+
+---
+
 ## 7. À réécouter, et à refaire si tu n'aimes pas
 
 - les sons **e, é, è** : très courts (environ 0,4 s) ;

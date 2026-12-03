@@ -11,19 +11,21 @@ FPS = 24
 T = []          # {svg, dur, audio: [(offset_s, samples, is_voice)]}
 LINES = []      # répliques à enregistrer
 DRY = os.environ.get('DRY') == '1'
+TTS_SPEED = 0.86            # vitesse de la voix brouillon (la méditation parle plus lentement)
+MUSIC_LEVEL, MUSIC_DUCK = 0.30, 0.235   # musique seule, et ce qu'elle perd sous la voix
 
 # ---------- voix ----------
 _k = None
 def tts(text):
     global _k
-    h = hashlib.md5(text.encode()).hexdigest()[:16]
+    h = hashlib.md5((text if TTS_SPEED == 0.86 else f'{text}|{TTS_SPEED}').encode()).hexdigest()[:16]
     p = os.path.join(OUT, 'tts', h + '.npy')
     if os.path.exists(p): return np.load(p)
     if DRY: return np.zeros(int(SR * (0.6 + len(text) * 0.075)), dtype=np.float32)
     if _k is None:
         from kokoro_onnx import Kokoro
         _k = Kokoro(os.path.join(HERE, 'models/kokoro-v1.0.onnx'), os.path.join(HERE, 'models/voices-v1.0.bin'))
-    s, sr = _k.create(text, voice='ff_siwis', speed=0.86, lang='fr-fr')
+    s, sr = _k.create(text, voice='ff_siwis', speed=TTS_SPEED, lang='fr-fr')
     assert sr == SR
     s = s.astype(np.float32); np.save(p, s)
     return s
@@ -220,7 +222,7 @@ def render(name, workers=4):
     # la musique baisse sous la voix
     env = np.abs(voice); w = int(SR*0.35); env = np.convolve(env, np.ones(w)/w, 'same')
     duck = np.convolve(np.where(env > 0.004, 1.0, 0.0), np.ones(SR//2)/(SR//2), 'same')
-    mus = music(tot + 1)[:n] * (0.30 - 0.235 * duck)
+    mus = music(tot + 1)[:n] * (MUSIC_LEVEL - MUSIC_DUCK * duck)
     fade = np.minimum(1, np.minimum(np.arange(n)/SR/1.0, (n - np.arange(n))/SR/2.5))
     mix = np.clip(voice * (1.15 if _order is not None else 0.95) + fx * 0.6 + mus * fade, -1, 1)
     wav = os.path.join(OUT, name + '.wav')

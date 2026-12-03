@@ -77,6 +77,31 @@ def resolve(tpl, t, dur, tg, lvl, prog):
             return ''.join(o)
         if name == 'WAVE':
             return f'transform="rotate({10 * max(0.0, 1 - t / 1.8) * math.sin(2 * math.pi * 1.6 * t):.1f} {a[0]} {a[1]})"'
+        if name == 'BREATH':      # respiration : grandit (in) ou rétrécit (out) en douceur sur toute la durée de l'écran
+            cx, cy, s0, s1 = a[0], a[1], float(a[2]), float(a[3])
+            e = 0.5 - 0.5 * math.cos(math.pi * min(1.0, t / max(dur, 0.01))); s = s0 + (s1 - s0) * e
+            return f'transform="translate({cx} {cy}) scale({s:.4f}) translate(-{cx} -{cy})"'
+        if name == 'FLOW':        # l'eau du fleuve qui coule (motif répété tous les a[1] px)
+            return f'transform="translate({-((float(a[0]) * tg) % float(a[1])):.1f} 0)"'
+        if name == 'FLOAT':       # emporté par le fleuve : avance de vx px/s, rapetisse et s'efface
+            vx, x0, y0, k = float(a[0]), float(a[1]), float(a[2]), float(a[3])
+            dx = vx * t; sc = max(0.05, 1 - k * t); op = max(0.0, min(1.0, 1.4 - 1.1 * t / max(dur, 0.01)))
+            return f'transform="translate({x0 + dx:.1f} {y0 - 0.12 * dx:.1f}) scale({sc:.3f})" opacity="{op:.3f}"'
+        if name == 'TW':          # étoile qui scintille
+            return f'opacity="{0.55 + 0.45 * math.sin(2 * math.pi * (0.23 * tg + float(a[0]))):.3f}"'
+        if name == 'SWAY':        # balancement lent autour de (a0, a1), amplitude a2 degrés, phase a3
+            ph = float(a[3]) if len(a) > 3 else 0.0
+            return f'transform="rotate({float(a[2]) * math.sin(2 * math.pi * 0.18 * tg + ph):.2f} {a[0]} {a[1]})"'
+        if name == 'GLOW':        # lucioles : points dorés qui flottent et s'allument
+            r = random.Random(int(a[0])); o = []
+            for _ in range(int(a[1])):
+                x, y, ph, sp = r.randint(80, 1840), r.randint(int(a[2]), int(a[3])), r.uniform(0, 6.3), r.uniform(.15, .35)
+                xx = x + 40 * math.sin(tg * sp + ph); yy = y + 25 * math.sin(tg * sp * 1.3 + ph * 2)
+                op = max(0.0, math.sin(tg * sp * 2 + ph)) ** 2
+                o.append(f'<circle cx="{xx:.0f}" cy="{yy:.0f}" r="18" fill="url(#lu)" opacity="{op:.2f}"/><circle cx="{xx:.0f}" cy="{yy:.0f}" r="4" fill="#FFF3B0" opacity="{op:.2f}"/>')
+            return ''.join(o)
+        if name == 'FADEIN':      # entrée lente (a[0] s de retard, a[1] s de fondu)
+            return f'opacity="{min(1.0, max(0.0, (t - float(a[0])) / float(a[1]))):.3f}"'
         return ''
     return TOK.sub(f, tpl)
 
