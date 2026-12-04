@@ -4,6 +4,8 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { localDate } from '@/lib/progress';
 import { mergeSnapshots, parseSnapshot, type Snapshot } from '@/lib/progress-snapshot';
+import { activeChildId, listChildren, mergeRemoteChildren } from '@/lib/children';
+import { parseChildren, type Child } from '@/lib/children-registry';
 
 /**
  * Keeps a signed-in parent's progress in step with their Airtable row
@@ -16,6 +18,12 @@ import { mergeSnapshots, parseSnapshot, type Snapshot } from '@/lib/progress-sna
  * - Then: the device's progress is sent whenever it changed, checked on
  *   every page change, every 20 s while the app is open, when a mission is
  *   saved and when the app goes to the background.
+ *
+ * Several children (src/lib/children.ts): the usual keys hold the child who
+ * plays, so that is whose progress is read and sent, with the child's id.
+ * Changing child reloads the page, which starts this again for the other
+ * one. Who the children are travels with every exchange, so a child added on
+ * the tablet appears on the phone.
  *
  * The localStorage keys are the ones of src/lib/progress.ts,
  * src/lib/mission-progress.ts, src/lib/review.ts and src/lib/calcul.ts; their own code is left
@@ -97,16 +105,21 @@ function fingerprint(s: Snapshot): string {
   });
 }
 
-async function call(init?: RequestInit): Promise<Snapshot | null> {
+type Saved = { children: Child[]; snapshot: Snapshot | null };
+
+async function call(child: string, init?: RequestInit): Promise<Saved | null> {
   try {
-    const res = await fetch(ENDPOINT, { cache: 'no-store', ...init });
+    const res = await fetch(init ? ENDPOINT : `${ENDPOINT}?child=${encodeURIComponent(child)}`, { cache: 'no-store', ...init });
     if (!res.ok || !res.headers.get('content-type')?.includes('application/json')) return null;
-    const { snapshot } = (await res.json()) as { snapshot?: unknown };
-    return snapshot ? parseSnapshot(snapshot) : null;
+    const body = (await res.json()) as { snapshot?: unknown; children?: unknown };
+    return { children: parseChildren(body.children), snapshot: body.snapshot ? parseSnapshot(body.snapshot) : null };
   } catch {
     return null;
   }
 }
+
+/** The progress and the children together: a new first name alone is also worth sending. */
+const print = (s: Snapshot, children: Child[]) => `${fingerprint(s)}|${JSON.stringify(children)}`;
 
 export default function ProgressSync() {
   const pathname = usePathname();
@@ -117,33 +130,47 @@ export default function ProgressSync() {
 
   useEffect(() => {
     let alive = true;
+    // Whose progress the usual keys hold. It only changes with a page reload.
+    const child = activeChildId();
+    const mine = () => alive && activeChildId() === child;
+
+    /** What the account answered: its children join this device's, its progress this child's. */
+    const takeIn = (saved: Saved, sent: boolean) => {
+      const children = mergeRemoteChildren(saved.children);
+      if (!saved.snapshot) {
+        // This child can't be kept in the account: its progress stays here.
+        synced.current = null;
+        return;
+      }
+      const merged = mergeSnapshots(saved.snapshot, readLocal());
+      if (fingerprint(merged) !== fingerprint(readLocal())) writeLocal(merged);
+      // After sending, the account has this device's children (the first
+      // MAX_CHILDREN of them): nothing more to send about them. After a first
+      // read, what it lacks is still to be sent.
+      synced.current = print(saved.snapshot, sent ? children : saved.children);
+    };
 
     push.current = (keepalive = false) => {
-      if (synced.current === null || busy.current) return;
+      if (synced.current === null || busy.current || !mine()) return;
       const local = readLocal();
-      const print = fingerprint(local);
-      if (print === synced.current) return;
+      const children = listChildren();
+      if (print(local, children) === synced.current) return;
       busy.current = true;
-      void call({
+      void call(child, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ snapshot: local, today: localDate() }),
+        body: JSON.stringify({ child, children, snapshot: local, today: localDate() }),
         keepalive,
       }).then((saved) => {
         busy.current = false;
-        if (!alive || !saved) return;
         // Another device may have added something meanwhile: bring it here.
-        const merged = mergeSnapshots(saved, readLocal());
-        if (fingerprint(merged) !== fingerprint(readLocal())) writeLocal(merged);
-        synced.current = fingerprint(saved);
+        if (saved && mine()) takeIn(saved, true);
       });
     };
 
-    void call().then((saved) => {
-      if (!alive || !saved) return;
-      const merged = mergeSnapshots(saved, readLocal());
-      if (fingerprint(merged) !== fingerprint(readLocal())) writeLocal(merged);
-      synced.current = fingerprint(saved);
+    void call(child).then((saved) => {
+      if (!saved || !mine()) return;
+      takeIn(saved, false);
       push.current();
     });
 

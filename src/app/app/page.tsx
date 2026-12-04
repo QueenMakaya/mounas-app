@@ -7,6 +7,7 @@ import WeekProgress from '@/components/app/WeekProgress';
 import ChildStart from '@/components/app/kid/ChildStart';
 import { HomeGreeting, StartPrompt } from '@/components/app/HomeGreeting';
 import { CalculIcon } from '@/components/app/AppSections';
+import { ChildChip } from '@/components/app/WhoPlays';
 import PieceIcon from '@/components/app/echecs/PieceIcon';
 import BookIcon from '@/components/app/lire/BookIcon';
 
@@ -25,6 +26,7 @@ export default async function HomePage() {
     <main className="flex-1 bg-cream font-body">
       <div className="mx-auto max-w-xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
         <header className="mb-6">
+          <ChildChip />
           <HomeGreeting />
           <h1 className="mt-1 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
             Prêts pour le mot du jour&nbsp;?
