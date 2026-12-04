@@ -41,6 +41,9 @@ export default function SiteFooter() {
             <Link href="/app" className="hover:opacity-70" style={{ color: COLORS.cream }}>
               L&apos;app quotidienne
             </Link>
+            <Link href="/confidentialite" className="hover:opacity-70" style={{ color: COLORS.cream }}>
+              Confidentialité
+            </Link>
           </nav>
         </div>
 

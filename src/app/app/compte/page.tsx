@@ -4,6 +4,8 @@ import { requireSession } from '@/lib/auth';
 import { STRIPE_PAYMENT_LINK } from '@/lib/config';
 import { isDemo } from '@/lib/demo';
 import ChildrenManager from '@/components/account/ChildrenManager';
+import DeleteAccount from '@/components/account/DeleteAccount';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -80,6 +82,13 @@ export default async function ComptePage({ searchParams }: { searchParams: Promi
             </button>
           </form>
         </div>
+
+        <DeleteAccount />
+        <p className="mt-6 text-center text-sm">
+          <Link href="/confidentialite" className="font-bold text-ink-soft underline underline-offset-4">
+            Politique de confidentialité
+          </Link>
+        </p>
       </div>
     </main>
   );

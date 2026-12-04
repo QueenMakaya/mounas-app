@@ -7,7 +7,7 @@
 - **La méthode** : une « Trusted Web Activity » (TWA). L'app Android ouvre lesmounas.school/app en plein écran, sans barre d'adresse. Pas de deuxième app à maintenir : tout ce qu'on change sur le site arrive dans l'app sans republier.
 - **Fait dans ce dépôt** : le manifeste du site (icônes 192 et 512, icône « maskable ») et l'adresse `/.well-known/assetlinks.json`.
 - **À décider par Pam avant d'aller plus loin** : le paiement (proposition plus bas), le public déclaré (enfants + parents), et le nom de paquet `school.lesmounas.app` (définitif une fois publié).
-- **Bloquant aujourd'hui** : pas de compte développeur Google Play, pas de page « Politique de confidentialité » sur le site, pas de moyen de supprimer son compte, et les boutons d'abonnement Stripe ne peuvent pas rester tels quels dans l'app Android.
+- **Bloquant aujourd'hui** : pas de compte développeur Google Play, et les boutons d'abonnement Stripe ne peuvent pas rester tels quels dans l'app Android. (La politique de confidentialité et la suppression de compte existent depuis le 4 décembre 2026 : /confidentialite et « Mon compte ».)
 
 ## 1. Ce qui est prêt sur le site
 

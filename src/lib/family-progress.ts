@@ -249,11 +249,14 @@ export async function saveProgress(
   today: string,
   childId: string = FIRST_CHILD,
   incomingChildren: Child[] = [],
+  /** Asked only when the family has no row yet: false refuses to create one (account deleted since). */
+  mayCreate?: () => Promise<boolean>,
 ): Promise<Saved | null> {
   const cfg = config();
   if (!cfg) return null;
   try {
     const record = await findFamily(cfg, email);
+    if (!record && mayCreate && !(await mayCreate())) return null;
     const before = storedChildren(record);
     const children = capChildren(mergeChildren(before, incomingChildren));
     const child = children.find((c) => c.id === childId);
@@ -359,5 +362,59 @@ async function logEvents(cfg: Config, familyId: string, email: string, events: P
       headers: cfg.headers,
       body: JSON.stringify({ records: rows.slice(i, i + 10), typecast: true }),
     });
+  }
+}
+
+// ── Account deletion ──
+
+async function rowsOf(cfg: Config, table: string, email: string): Promise<string[]> {
+  const formula = `LOWER({Email}) = ${quoted(email.toLowerCase())}`;
+  const ids: string[] = [];
+  let offset = '';
+  do {
+    const url = `${cfg.url(table)}?pageSize=100&fields%5B%5D=Email&filterByFormula=${encodeURIComponent(formula)}${offset ? `&offset=${encodeURIComponent(offset)}` : ''}`;
+    const page = await airtable<{ records: { id: string }[]; offset?: string }>(url, { headers: cfg.headers });
+    ids.push(...page.records.map((r) => r.id));
+    offset = page.offset ?? '';
+  } while (offset && ids.length < 5000);
+  return ids;
+}
+
+async function deleteRows(cfg: Config, table: string, ids: string[]): Promise<void> {
+  // Airtable deletes 10 records per request.
+  for (let i = 0; i < ids.length; i += 10) {
+    const query = ids.slice(i, i + 10).map((id) => `records%5B%5D=${encodeURIComponent(id)}`).join('&');
+    await airtable(`${cfg.url(table)}?${query}`, { method: 'DELETE', headers: cfg.headers });
+  }
+}
+
+export type Deleted = { journal: number; children: number; families: number; childrenTableOk: boolean };
+
+/**
+ * Deletes everything the app saved for this parent: the Journal lines, the
+ * children's rows, then the family's row (last, so a deletion that stops
+ * halfway can simply be run again). Null when it could not be done.
+ */
+export async function deleteFamilyData(email: string): Promise<Deleted | null> {
+  const cfg = config();
+  if (!cfg) return null;
+  try {
+    const journal = await rowsOf(cfg, cfg.journal, email);
+    await deleteRows(cfg, cfg.journal, journal);
+    let children: string[] = [];
+    let childrenTableOk = true;
+    try {
+      children = await rowsOf(cfg, cfg.children, email);
+      await deleteRows(cfg, cfg.children, children);
+    } catch (error) {
+      childrenTableOk = false;
+      console.error('[progress] could not delete the children rows:', error);
+    }
+    const families = await rowsOf(cfg, cfg.families, email);
+    await deleteRows(cfg, cfg.families, families);
+    return { journal: journal.length, children: children.length, families: families.length, childrenTableOk };
+  } catch (error) {
+    console.error('[progress] account deletion failed:', error);
+    return null;
   }
 }

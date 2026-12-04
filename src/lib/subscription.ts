@@ -27,7 +27,7 @@ export type AccessResult = { status: 'active'; customerId: string } | { status: 
 
 type StripeList<T> = { data: T[]; has_more: boolean };
 type Customer = { id: string; email: string | null; deleted?: boolean; metadata?: Record<string, string> };
-type Subscription = { id: string; status: string; customer: string };
+type Subscription = { id: string; status: string; customer: string; cancel_at_period_end?: boolean; cancel_at?: number | null };
 type CheckoutSession = {
   id: string;
   created: number;
@@ -299,6 +299,59 @@ export async function readLoginCode(customerId: string): Promise<LoginCodeState 
     const m = customer.metadata ?? {};
     if (!m.login_code_hash) return null;
     return { hash: m.login_code_hash, exp: Number(m.login_code_exp) || 0, attempts: Number(m.login_code_attempts) || 0 };
+  } catch {
+    return 'error';
+  }
+}
+
+// ── Account deletion (src/app/auth-actions.ts deleteAccount) ──
+
+/**
+ * Is a subscription of this email still set to renew, and so to be charged
+ * again? A subscription already cancelled for the end of its period doesn't
+ * count. 'error' when Stripe can't say: the caller must not guess.
+ */
+export async function renewalState(email: string): Promise<'renewing' | 'none' | 'error'> {
+  try {
+    for (const customer of await customersByEmail(email)) {
+      const subs = await stripe<StripeList<Subscription>>(
+        `/subscriptions?limit=100&status=all&customer=${encodeURIComponent(customer.id)}`,
+      );
+      if (subs.data.some((s) => ACCESS_STATUSES.has(s.status) && !s.cancel_at_period_end && !s.cancel_at)) return 'renewing';
+    }
+    return 'none';
+  } catch {
+    return 'error';
+  }
+}
+
+/**
+ * Notes on the Stripe customer when the family deleted its account, and
+ * forgets any pending login code. The date lets the app refuse a device that
+ * was already logged in from bringing the deleted progress back.
+ */
+export async function markAccountDeleted(customerId: string): Promise<boolean> {
+  try {
+    await stripe<Customer>(`/customers/${encodeURIComponent(customerId)}`, {
+      method: 'POST',
+      form: {
+        'metadata[mounas_deleted_at]': String(Date.now()),
+        'metadata[login_code_hash]': '',
+        'metadata[login_code_exp]': '',
+        'metadata[login_code_attempts]': '',
+      },
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** When the account was deleted (ms), 0 if never, or 'error'. */
+export async function accountDeletedAt(customerId: string): Promise<number | 'error'> {
+  try {
+    const customer = await stripe<Customer>(`/customers/${encodeURIComponent(customerId)}`);
+    return Number(customer.metadata?.mounas_deleted_at) || 0;
   } catch {
     return 'error';
   }

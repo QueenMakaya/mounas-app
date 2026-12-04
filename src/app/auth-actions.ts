@@ -25,7 +25,19 @@ import { DEMO_CUSTOMER_ID, DEMO_EMAIL, DEMO_MINUTES, demoEnabled, demoLevelForAg
 import { logDemoStart } from '@/lib/demo-log';
 import { firstWordFor } from '@/lib/first-word';
 import { LEVELS } from '@/lib/levels';
-import { createPortalUrl, findAccess, findAccessByPhone, normalizePhone, readLoginCode, saveLoginCode } from '@/lib/subscription';
+import {
+  createPortalUrl,
+  findAccess,
+  findAccessByPhone,
+  markAccountDeleted,
+  normalizePhone,
+  readLoginCode,
+  renewalState,
+  saveLoginCode,
+} from '@/lib/subscription';
+import { deleteFamilyData } from '@/lib/family-progress';
+import { notifyOwner } from '@/lib/email';
+import { DELETED_COOKIE, type DeleteState } from '@/lib/delete-state';
 
 // NOTE: this file is 'use server': it may only export async functions.
 
@@ -288,4 +300,49 @@ export async function startFirstWord(formData: FormData): Promise<void> {
 export async function endDemo(): Promise<void> {
   (await cookies()).delete(SESSION_COOKIE);
   redirect('/demo?fin=1');
+}
+
+/**
+ * « Supprimer mon compte » (Mon compte): erases what the app saved for this
+ * parent in Airtable (the family, its children, the journal), then logs out.
+ *
+ * - Refused while a subscription is still set to renew: the app can't cancel
+ *   it (the Stripe key only reads subscriptions), and deleting the progress
+ *   of a family that keeps paying would be the worst of both. The parent
+ *   cancels first in « Gérer mon abonnement ».
+ * - Payment records stay where the law wants them kept (Stripe, the « Accès
+ *   offerts » row of a Mobile Money payment): Pam gets an email listing what
+ *   is left to look at by hand.
+ * - The device's own copy is cleared on /compte-supprime, which only does so
+ *   when it sees the short-lived cookie set here.
+ */
+export async function deleteAccount(_prev: DeleteState, formData: FormData): Promise<DeleteState> {
+  const store = await cookies();
+  const session = await readSession(store.get(SESSION_COOKIE)?.value);
+  if (!session) redirect('/connexion?next=/app/compte');
+  if (isDemo(session)) return { status: 'error', message: 'La démo n’a pas de compte à supprimer.' };
+
+  const typed = String(formData.get('confirmation') ?? '').trim().toUpperCase();
+  if (typed !== 'SUPPRIMER') return { status: 'error', message: 'Pour confirmer, écris le mot SUPPRIMER.' };
+
+  const renewal = await renewalState(session.email);
+  if (renewal === 'error') return { status: 'error', message: PROBLEM };
+  if (renewal === 'renewing') return { status: 'subscription', message: '' };
+
+  const deleted = await deleteFamilyData(session.email);
+  if (!deleted) return { status: 'error', message: 'La suppression n’a pas pu se faire. Réessaie dans un instant : rien n’est perdu.' };
+  const marked = await markAccountDeleted(session.customerId);
+
+  await notifyOwner(`Compte supprimé : ${session.email}`, [
+    `Le parent ${session.email} a supprimé son compte depuis « Mon compte ».`,
+    `Effacé dans Airtable : ${deleted.families} ligne(s) Familles, ${deleted.children} ligne(s) Enfants, ${deleted.journal} ligne(s) Journal.`,
+    ...(deleted.childrenTableOk ? [] : ['Attention : la table « Enfants » n’a pas pu être nettoyée. À vérifier à la main.']),
+    ...(marked ? [] : ['Attention : la date de suppression n’a pas pu être notée dans Stripe. Un appareil encore connecté pourrait renvoyer d’anciens progrès.']),
+    'Reste à regarder à la main, si cette famille le demande ou si ce n’est plus utile : sa ligne dans « Accès offerts » (nom, WhatsApp), son inscription à la newsletter (« Signups »), et sa fiche client Stripe (à garder pour la comptabilité).',
+  ]);
+
+  store.delete(SESSION_COOKIE);
+  // Read by /compte-supprime to clear this device (not httpOnly on purpose).
+  store.set(DELETED_COOKIE, '1', { path: '/', maxAge: 300, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' });
+  redirect('/compte-supprime');
 }

@@ -3,6 +3,8 @@ import { isDemo } from '@/lib/demo';
 import { loadProgress, saveProgress } from '@/lib/family-progress';
 import { parseSnapshot } from '@/lib/progress-snapshot';
 import { FIRST_CHILD, isChildId, parseChildren } from '@/lib/children-registry';
+import { SESSION_MAX_AGE } from '@/lib/session';
+import { accountDeletedAt } from '@/lib/subscription';
 
 /**
  * The signed-in parent's progress (src/lib/family-progress.ts), read and
@@ -52,6 +54,13 @@ export async function POST(request: Request) {
     today,
     body.child ?? FIRST_CHILD,
     parseChildren(body.children),
+    // A family with nothing saved: new, or its account was deleted. A device
+    // that logged in before the deletion must not bring the progress back;
+    // logging in again (a new session) starts a new account.
+    async () => {
+      const deletedAt = await accountDeletedAt(session.customerId);
+      return deletedAt !== 'error' && deletedAt < session.exp - SESSION_MAX_AGE * 1000;
+    },
   );
   if (!saved) return Response.json({ error: 'unavailable' }, { status: 503 });
   return Response.json(saved);

@@ -146,3 +146,16 @@ Liste vivante des améliorations demandées. On coche quand c'est fait (avec la 
   Détail, tests et limites : docs/plusieurs-enfants.md.
 - [x] **Airtable : table « Enfants » créée** (17 champs, liste dans docs/plusieurs-enfants.md). À vérifier avec une vraie
   famille : l'app n'y a encore rien écrit.
+
+## 4 décembre 2026
+
+- [x] **Politique de confidentialité** : page lesmounas.school/confidentialite, écrite à partir de ce que le site et l'app
+  enregistrent vraiment (email du parent, prénoms et progrès des enfants, prestataires Stripe, Airtable, Resend, Vercel).
+  Lien dans le pied de page et dans « Mon compte ». À relire par Pam : elle engage Les Mounas (réponse sous 30 jours,
+  familles prévenues par email d'un changement important). Si une entreprise est enregistrée, ajouter son nom et son adresse.
+- [x] **Supprimer mon compte** (tout en bas de « Mon compte ») : le parent écrit SUPPRIMER. Efface dans Airtable ses lignes
+  « Familles », « Enfants » et « Journal », déconnecte, et vide l'appareil. Refusé tant qu'un abonnement par carte se
+  renouvelle : il faut d'abord le résilier (« Gérer mon abonnement »). Pam reçoit un email « Compte supprimé » avec ce qui
+  reste à regarder à la main : la ligne « Accès offerts », l'inscription à la lettre, la fiche Stripe (gardée pour la comptabilité).
+  Un autre appareil resté connecté ne peut pas faire revenir les progrès effacés.
+
