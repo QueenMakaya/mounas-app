@@ -137,3 +137,13 @@ Liste vivante des améliorations demandées. On coche quand c'est fait (avec la 
 - [x] **ARAIGNÉE sans comptine** : ce n'était pas le téléphone, la fiche Airtable (recJyQZ0LydXB7hDn) n'avait ni
   « Song title » ni « Song lyrics ». Comptine « L'araignée tisse sa toile » ajoutée dans Airtable (avec Anansi,
   l'araignée des contes akan) ; il reste à l'enregistrer : n° 156 dans docs/voix/comptines.md.
+
+## 4 décembre 2026 (emails automatiques)
+
+- [x] **Un email à chaque nouvelle adresse ajoutée** : toute ligne ajoutée dans Airtable « Accès offerts » (Actif coché)
+  reçoit un email de bienvenue (comment se connecter + ce qu'il y a dans l'app), au passage du matin (9 h, heure de Montréal).
+  La date s'écrit dans « Bienvenue envoyée ». Les lignes d'avant le 4 décembre ne le reçoivent pas.
+- [x] **« Découvre l'app », un email par semaine, 6 en tout** : mot du jour, Je lis, dictée, calcul et missions, échecs,
+  progrès et plusieurs enfants. Pour toutes les familles qui ont accès (Accès offerts + abonnés Stripe dans « Familles »).
+  Suivi dans « Relances envoyées » et « Dernière relance ». « Pas d'emails » coché (ou le lien « se désabonner ») = plus rien.
+- Réglage Vercel à faire une fois : la variable `CRON_SECRET`, sinon rien ne part.

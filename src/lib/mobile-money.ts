@@ -36,7 +36,7 @@ export type MobileMoneyRequest = {
 };
 
 export type TrialResult =
-  | { ok: true; until: string }
+  | { ok: true; until: string; recordId: string | null }
   | { ok: false; error: 'already_used' | 'not_configured' | 'airtable_error' };
 
 function target(): { url: string; token: string } | null {
@@ -121,7 +121,8 @@ export async function openMobileMoneyTrial(req: MobileMoneyRequest): Promise<Tri
       console.error(`[mobile-money] Airtable responded ${res.status}: ${await res.text().catch(() => '')}`);
       return { ok: false, error: 'airtable_error' };
     }
-    return { ok: true, until };
+    const created = (await res.json().catch(() => null)) as { records?: { id?: string }[] } | null;
+    return { ok: true, until, recordId: created?.records?.[0]?.id ?? null };
   } catch (err) {
     console.error('[mobile-money] could not open the trial:', err);
     return { ok: false, error: 'airtable_error' };

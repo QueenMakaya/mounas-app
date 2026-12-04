@@ -24,7 +24,13 @@ function resendKey(): string {
     .trim();
 }
 
-async function sendEmail(to: string, subject: string, text: string, html: string): Promise<SendResult> {
+export async function sendEmail(
+  to: string,
+  subject: string,
+  text: string,
+  html: string,
+  headers?: Record<string, string>,
+): Promise<SendResult> {
   const apiKey = resendKey();
   const from = process.env.LOGIN_EMAIL_FROM || DEFAULT_FROM;
 
@@ -41,7 +47,7 @@ async function sendEmail(to: string, subject: string, text: string, html: string
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to: [to], subject, text, html }),
+      body: JSON.stringify({ from, to: [to], subject, text, html, ...(headers ? { headers } : {}) }),
       cache: 'no-store',
     });
     if (!res.ok) {
@@ -73,7 +79,7 @@ export async function sendLoginCode(to: string, code: string): Promise<SendResul
   return sendEmail(to, `Ton code Les Mounas : ${code}`, text, html);
 }
 
-const SITE = 'https://www.lesmounas.school';
+export const SITE = 'https://www.lesmounas.school';
 
 /** The guide's public link: GUIDE_URL overrides the PDF served by the site. */
 export const DEFAULT_GUIDE_URL = `${SITE}/guide/ta-maison-est-deja-une-ecole.pdf`;

@@ -8,6 +8,7 @@ import { firstWordFor } from '@/lib/first-word';
 import { LEVELS } from '@/lib/levels';
 import { SESSION_COOKIE, sessionCookieOptions, signSession } from '@/lib/session';
 import { notifyOwner, sendMobileMoneyWelcome } from '@/lib/email';
+import { markWelcomed } from '@/lib/email-campaign';
 import type { MobileMoneyState } from '@/lib/form-state';
 import { funnelRow, logFunnel } from '@/lib/funnel-log';
 import { frenchDate, openMobileMoneyTrial } from '@/lib/mobile-money';
@@ -125,6 +126,8 @@ export async function requestMobileMoneyTrial(_prev: MobileMoneyState, formData:
   const sent = await sendMobileMoneyWelcome(email, { name: name.split(/\s+/)[0], until, operator, vous });
 
   after(async () => {
+    // Its welcome is this email: the daily email run must not send a second one.
+    if (sent.ok && result.recordId) await markWelcomed(result.recordId);
     if (row) await logFunnel(row);
     const firstName = name.split(/\s+/)[0];
     const reply = `https://wa.me/${digits}?text=${encodeURIComponent(
