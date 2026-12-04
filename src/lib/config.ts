@@ -98,8 +98,8 @@ export function whatsappLink(message?: string): string {
 // WhatsApp. Everything the page and the printed material promise lives here.
 export const EXPO = {
   /** Shown at the top of the page during an event; empty both once it is over and the page stays valid. */
-  event: 'Abidjan Week-end Expo' as string,
-  dates: '28 et 29 novembre' as string,
+  event: '' as string,
+  dates: '' as string,
   /** Places in the « Familles Fondatrices » offer. */
   places: 20,
   /** One year, paid once. */
