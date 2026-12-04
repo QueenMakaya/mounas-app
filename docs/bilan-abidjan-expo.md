@@ -39,8 +39,9 @@ le **30 novembre à 1 h 53 UTC**, après le salon. Les 3 parents arrivés au bou
 
 ## 4. La relance WhatsApp (via Aida)
 
-Vidéo : `public/promo/abidjan/comment-commencer-abidjan.mp4` (9:16, 1 min 44, 9 Mo : passe sur WhatsApp).
-Elle est aussi en ligne : https://www.lesmounas.school/promo/abidjan/comment-commencer-abidjan.mp4
+Vidéo à envoyer : `public/promo/abidjan/comment-commencer-abidjan-musique.mp4` (9:16, 1 min 44, 11 Mo : passe sur WhatsApp),
+les mêmes images et textes à l'écran que `comment-commencer-abidjan.mp4`, avec le groove afro original des Mounas
+(112 BPM, grosse caisse, shaker, congas, basse, balafon ; synthétisé par `tools/video-educative/engine.py`, libre de droits).
 
 Lien à partager (compte à part, pour voir ce que la relance rapporte) :
 https://www.lesmounas.school/abidjan?utm_source=abidjan&utm_campaign=whatsapp-aida
