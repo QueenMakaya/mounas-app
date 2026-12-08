@@ -47,6 +47,7 @@ export const SOCIAL_LINKS = [
   { key: 'youtube', label: 'YouTube', handle: '@lesmounas', url: process.env.NEXT_PUBLIC_YOUTUBE_URL || 'https://www.youtube.com/@lesmounas' },
   { key: 'facebook', label: 'Facebook', handle: 'Les Mounas', url: process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/profile.php?id=120218827663422' },
   { key: 'skool', label: 'Skool', handle: 'Communauté homeschool', url: process.env.NEXT_PUBLIC_SKOOL_URL || 'https://www.skool.com/homeschooling-les-mounas-6553' },
+  { key: 'substack', label: 'Substack', handle: 'La lettre des parents', url: process.env.NEXT_PUBLIC_SUBSTACK_URL || 'https://lesmounas.substack.com' },
   { key: 'linkedin', label: 'LinkedIn', handle: 'Les Mounas', url: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://ca.linkedin.com/company/lesmounas' },
 ].filter((s) => s.url.length > 0);
 

@@ -80,6 +80,7 @@ const SOCIAL_COLORS: Record<string, string> = {
   youtube: COLORS.red,
   facebook: '#1877F2',
   skool: COLORS.teal,
+  substack: '#FF6719',
   linkedin: '#0A66C2',
 };
 
