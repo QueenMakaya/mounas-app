@@ -56,7 +56,7 @@ def slide(i, sc_svg, tag, rows, sub='', col=RED, align='xMidYMax'):
 B = [baobab(1)]
 C2 = [baobab(1), palm(1, nest=True), tisserin(1450, 420, 0.9)]
 E_ = [baobab(2)]
-slide(1, SUNSET, 'MÉDITATION AVANT LE DODO', ['Le fleuve', 'du soir'], ['Un rituel de 8 minutes', 'pour s\'endormir apaisé'])
+slide(1, SUNSET, 'MÉDITATION AVANT LE DODO', ['Le fleuve', 'du soir'], ['Un rituel de 8 minutes', 'pour bien dormir'])
 slide(2, scene(0, elephant(0), baobab(0)), 'POUR LES PARENTS', ['Avant de commencer'], ['Baissez la lumière', 'installez-vous près de votre enfant', 'il n\'y a rien à réussir'], PUR)
 slide(3, scene(0, *A1, souffle('in', cx=960, cy=560, r=140)), 'ÉTAPE 1', ['Respirer comme', 'l\'éléphant'], ['On inspire par le nez : le ventre se gonfle', 'on souffle tout doucement par la bouche'], TEAL)
 slide(4, scene(1, *B, back(feuille(760, 720, 0.85))), 'ÉTAPE 2', ['Le fleuve emporte', 'ce qui est lourd'], ['Sur une feuille de bananier, on pose', 'la colère, la tristesse, la fatigue'], TEAL)
