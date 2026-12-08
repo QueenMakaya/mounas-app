@@ -95,5 +95,6 @@ Et tout ce qui ne te plaît pas en écoutant l'app : dis-moi lequel, je le rempl
 
 ## Plus tard
 
-Les 37 nouveaux mots (« À produire ») n'ont pas encore de phrase d'exemple ni de syllabes dans Airtable, et
-64 mots n'ont pas encore de comptine. Quand ils seront écrits, je te prépare la liste à lire.
+Les 37 nouveaux mots sont « Prêt » (8 déc.). Leurs 37 phrases d'exemple sont à enregistrer :
+[`docs/voix/phrases-37-mots.md`](voix/phrases-37-mots.md) (environ 2 min).
+64 mots n'ont pas encore de comptine.
