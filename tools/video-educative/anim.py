@@ -83,6 +83,8 @@ def resolve(tpl, t, dur, tg, lvl, prog):
             return f'transform="translate({cx} {cy}) scale({s:.4f}) translate(-{cx} -{cy})"'
         if name == 'FLOW':        # l'eau du fleuve qui coule (motif répété tous les a[1] px)
             return f'transform="translate({-((float(a[0]) * tg) % float(a[1])):.1f} 0)"'
+        if name == 'FALL':        # la pluie qui tombe : descend de a[0] px/s (motif répété tous les a[1] px)
+            return f'transform="translate(0 {((float(a[0]) * tg) % float(a[1])):.1f})"'
         if name == 'FLOAT':       # emporté par le fleuve : avance de vx px/s, rapetisse et s'efface
             vx, x0, y0, k = float(a[0]), float(a[1]), float(a[2]), float(a[3])
             dx = vx * t; sc = max(0.05, 1 - k * t); op = max(0.0, min(1.0, 1.4 - 1.1 * t / max(dur, 0.01)))
