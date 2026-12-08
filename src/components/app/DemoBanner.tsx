@@ -54,11 +54,11 @@ export default function DemoBanner({ endsAt }: { endsAt: number }) {
             Relancer la démo
           </Link>
         ) : expo ? (
-          <a href="/abidjan#offre" className="rounded-full bg-cream px-4 py-1.5 font-extrabold text-mpurple">
+          <a href="/abidjan#offre" className="buy-only rounded-full bg-cream px-4 py-1.5 font-extrabold text-mpurple">
             Offre de lancement : {EXPO.price} pour un an
           </a>
         ) : (
-          <a href={STRIPE_PAYMENT_LINK} className="rounded-full bg-cream px-4 py-1.5 font-extrabold text-mpurple">
+          <a href={STRIPE_PAYMENT_LINK} className="buy-only rounded-full bg-cream px-4 py-1.5 font-extrabold text-mpurple">
             Commencer l’essai gratuit
           </a>
         )}

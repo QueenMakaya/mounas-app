@@ -4,6 +4,7 @@ import { requireSession } from '@/lib/auth';
 import { STRIPE_PAYMENT_LINK } from '@/lib/config';
 import { isDemo } from '@/lib/demo';
 import ChildrenManager from '@/components/account/ChildrenManager';
+import DeleteAccount from '@/components/account/DeleteAccount';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,7 +28,7 @@ export default async function ComptePage({ searchParams }: { searchParams: Promi
           <div className="mt-8 grid gap-3">
             <a
               href={STRIPE_PAYMENT_LINK}
-              className="flex min-h-14 w-full items-center justify-center rounded-full bg-mred px-6 text-lg font-extrabold text-cream shadow-lg hover:bg-mred-dark"
+              className="buy-only flex min-h-14 w-full items-center justify-center rounded-full bg-mred px-6 text-lg font-extrabold text-cream shadow-lg hover:bg-mred-dark"
             >
               Commencer l&apos;essai gratuit
             </a>
@@ -62,7 +63,8 @@ export default async function ComptePage({ searchParams }: { searchParams: Promi
         <ChildrenManager />
 
         <div className="mt-8 grid gap-3">
-          <form action={openBillingPortal}>
+          {/* Google Play app: the Stripe portal stays on the website (src/lib/android.ts). */}
+          <form action={openBillingPortal} className="buy-only">
             <button
               type="submit"
               className="flex min-h-14 w-full items-center justify-center rounded-full bg-mpurple px-6 text-lg font-extrabold text-cream shadow-lg"
@@ -70,7 +72,7 @@ export default async function ComptePage({ searchParams }: { searchParams: Promi
               Gérer mon abonnement
             </button>
           </form>
-          <p className="text-center text-sm text-ink-soft">Changer de carte, voir tes factures ou résilier.</p>
+          <p className="buy-only text-center text-sm text-ink-soft">Changer de carte, voir tes factures ou résilier.</p>
           <form action={logout} className="mt-4">
             <button
               type="submit"
@@ -79,6 +81,10 @@ export default async function ComptePage({ searchParams }: { searchParams: Promi
               Se déconnecter
             </button>
           </form>
+        </div>
+
+        <div className="mt-12 text-center">
+          <DeleteAccount email={session.email} />
         </div>
       </div>
     </main>

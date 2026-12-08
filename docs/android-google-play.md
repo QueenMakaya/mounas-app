@@ -1,6 +1,26 @@
 # Les Mounas sur Google Play : préparation du paquet Android
 
-*État au 30 novembre 2026. Les règles de Google changent souvent : chaque point « à vérifier » doit être relu sur la page officielle au moment de publier (liens en bas).*
+*État au 8 décembre 2026 (mise à jour : la partie site est faite, voir « Fait le 8 décembre »). Les règles de Google changent souvent : chaque point « à vérifier » doit être relu sur la page officielle au moment de publier (liens en bas).*
+
+## Fait le 8 décembre 2026
+
+Décision de Pam : on fait l'app **pour avoir plus de familles**, et le plus simplement possible. Donc la voie A (rien ne se vend dans l'app), mais avec une porte d'entrée qui recrute : **un essai gratuit de 14 jours sans carte, ouvert dans l'app**. Pam écrit ensuite à la famille en dehors de l'app (email, WhatsApp) pour l'abonnement.
+
+Construit dans le dépôt :
+
+| Quoi | Où |
+|---|---|
+| Mode « app Android » : l'app démarre sur `/app?source=android` (ou est reconnue par le référent `android-app://school.lesmounas.app`) ; un cookie `mounas_android` le retient | `src/lib/android.ts`, `src/proxy.ts` |
+| Dans l'app, toute page avec des prix (accueil du site, /abonnement, /demo, /abidjan, /mobile-money, blog…) renvoie vers `/app/rejoindre`. `/commencer` reste ouvert aux familles connectées (ajouter un enfant) | `src/proxy.ts` |
+| Les boutons d'achat, prix, lien Stripe, portail « Gérer mon abonnement », menu du site et pied de page sont masqués dans l'app (`.buy-only`), remplacés par « Essai gratuit » (`.android-only`). Rien ne change dans un navigateur | `globals.css`, `SiteHeader`, `LoginForm`, `ActivityFlow`, `DemoBanner`, `compte`, `progres` |
+| `/app/rejoindre` : essai gratuit 14 jours (prénom, email, âge, WhatsApp facultatif) qui ouvre l'app tout de suite, ou « J'ai déjà un compte ». Une ligne « Accès offerts » (Offre : « Essai app Android ») et un email à Pam | `src/app/app/rejoindre`, `src/app/android-actions.ts`, `src/lib/mobile-money.ts` |
+| Suppression de compte : dans Mon compte, et sur `/supprimer-mon-compte` (sans être connecté). Envoie la demande à Pam, qui supprime sous 30 jours | `DeleteAccount.tsx`, `android-actions.ts` |
+| Politique de confidentialité : `/confidentialite` (**à relire par Pam**) | `src/app/(marketing)/confidentialite` |
+| Configuration Bubblewrap prête : `android/twa-manifest.json` (hôte **www**.lesmounas.school, car lesmounas.school redirige vers www) | `android/` |
+
+**Attention, prénom de l'enfant** : depuis « Plusieurs enfants », le prénom (ou surnom) de chaque enfant est enregistré dans Airtable (table Enfants). Dans « Sécurité des données », déclarer aussi « Nom » (prénom de l'enfant, fonctionnement de l'app), contrairement à ce que dit la partie 5 plus bas.
+
+**Ce qu'il reste à Pam** (rien d'autre ne bloque) : partie 7, points 1, 3, 4, 5, 6. **Ce qu'il me reste** : générer le `.aab` (partie 8, point 4) une fois le compte Play créé.
 
 ## En bref
 
@@ -161,10 +181,10 @@ Réponses à donner dans la console (à confirmer par Pam) :
 
 ## 8. Ce qu'il me reste à faire, dans l'ordre
 
-1. Après l'accord de Pam sur le paiement : masquer les boutons d'achat dans l'app Android.
-2. Suppression de compte (dans « Mon compte » et par une adresse web).
-3. Page de politique de confidentialité, après validation du texte.
-4. Générer le paquet avec Bubblewrap (`bubblewrap init --manifest https://lesmounas.school/manifest.webmanifest`, puis `bubblewrap build`), vérifier l'API cible 36, et tester sur un appareil que l'app s'ouvre sans barre d'adresse.
+1. ~~Masquer les boutons d'achat dans l'app Android~~ (fait le 8 décembre).
+2. ~~Suppression de compte~~ (fait).
+3. ~~Page de politique de confidentialité~~ (faite, à valider par Pam).
+4. Générer le paquet avec Bubblewrap : dans `android/`, `bubblewrap update` (fabrique le projet depuis `twa-manifest.json`), puis `bubblewrap build`. La première fois, Bubblewrap crée la clé d'envoi `mounas-upload.keystore` : **la garder hors du dépôt, avec son mot de passe, en lieu sûr** (sans elle, plus de mise à jour). Vérifier l'API cible 36, et tester sur un appareil que l'app s'ouvre sans barre d'adresse.
 5. Changer « Rien à télécharger » sur le site : **seulement quand l'app est en ligne**.
 
 ## Sources

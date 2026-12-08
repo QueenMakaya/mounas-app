@@ -34,7 +34,8 @@ export default function SiteHeader({ member = false, account }: { member?: boole
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold transition-opacity hover:opacity-70"
+              // Google Play app: only « L'app » (src/lib/android.ts).
+              className={`text-sm font-semibold transition-opacity hover:opacity-70${item.href === '/app' ? '' : ' buy-only'}`}
               style={{ color: COLORS.ink }}
             >
               {item.label}
@@ -86,19 +87,28 @@ export default function SiteHeader({ member = false, account }: { member?: boole
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Nous écrire sur WhatsApp"
-            className="rounded-full px-4 py-2 text-sm font-bold transition-opacity hover:opacity-80"
+            className="buy-only rounded-full px-4 py-2 text-sm font-bold transition-opacity hover:opacity-80"
             style={{ color: COLORS.tealDark, border: `1.5px solid ${COLORS.teal}` }}
           >
             💬 WhatsApp
           </a>
           {!member && (
-            <Link
-              href="/demo"
-              className="rounded-full px-4 py-2 text-sm font-bold shadow-sm transition-opacity hover:opacity-90"
-              style={{ backgroundColor: COLORS.red, color: COLORS.cream }}
-            >
-              Essayer gratuitement
-            </Link>
+            <>
+              <Link
+                href="/demo"
+                className="buy-only rounded-full px-4 py-2 text-sm font-bold shadow-sm transition-opacity hover:opacity-90"
+                style={{ backgroundColor: COLORS.red, color: COLORS.cream }}
+              >
+                Essayer gratuitement
+              </Link>
+              <Link
+                href="/app/rejoindre"
+                className="android-only rounded-full px-4 py-2 text-sm font-bold shadow-sm transition-opacity hover:opacity-90"
+                style={{ backgroundColor: COLORS.red, color: COLORS.cream }}
+              >
+                Essai gratuit
+              </Link>
+            </>
           )}
         </nav>
       </div>

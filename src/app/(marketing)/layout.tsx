@@ -10,7 +10,10 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
     >
       <SiteHeader />
       <div className="flex-1">{children}</div>
-      <SiteFooter />
+      {/* Not in the Google Play app (src/lib/android.ts): links to pages with prices. */}
+      <div className="buy-only">
+        <SiteFooter />
+      </div>
     </div>
   );
 }

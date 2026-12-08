@@ -35,7 +35,8 @@ export default async function ProgresPage() {
       <ProgressClient levelTotals={levelTotals} allSounds={allSounds} />
       <p className="bg-cream pb-12 text-center font-body">
         <Link href="/app/compte" className="font-bold text-mpurple underline underline-offset-4">
-          Gérer mon abonnement
+          <span className="buy-only">Gérer mon abonnement</span>
+          <span className="android-only">Mon compte</span>
         </Link>
       </p>
     </>

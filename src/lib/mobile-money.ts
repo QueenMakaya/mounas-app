@@ -76,54 +76,82 @@ async function hasAnyRow(email: string, t: { url: string; token: string }): Prom
 }
 
 export async function openMobileMoneyTrial(req: MobileMoneyRequest): Promise<TrialResult> {
-  const t = target();
-  if (!t) {
-    console.error('[mobile-money] Airtable env missing (AIRTABLE_API_KEY / AIRTABLE_BASE_ID)');
-    return { ok: false, error: 'not_configured' };
-  }
-  const email = req.email.trim().toLowerCase();
   const until = trialLastDay();
   const today = new Date().toISOString().slice(0, 10);
+  const notes = [
+    `Essai gratuit sans carte demandé sur ${req.page} le ${frenchDate(today)}, ouvert jusqu'au ${frenchDate(until)}.`,
+    `Offre annoncée : ${EXPO.price} pour un an, à payer après l'essai.`,
+    `Pays : ${req.country}.`,
+    req.childAge ? `Âge de l'enfant : ${req.childAge}.` : '',
+    `À faire : envoyer les détails de paiement ${req.operator} (${EXPO.price}) sur WhatsApp avant la fin de l'essai. Paiement reçu → repousser « Expire le » d'un an, remplir « Référence paiement », « Offre » → « Famille Fondatrice Abidjan » si c'est une place de l'offre.`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  return openTrialRow(req.email, until, {
+    Nom: req.name,
+    Offre: MOBILE_MONEY.offer,
+    Paiement: req.operator,
+    WhatsApp: req.whatsapp,
+    Notes: notes,
+  });
+}
+
+export type AppTrialRequest = { email: string; name: string; whatsapp: string; childAge: string };
+
+/**
+ * Free trial opened inside the Google Play app (/app/rejoindre). Nothing is
+ * sold in the app: Pam writes to the family outside it (email, WhatsApp)
+ * before the trial ends.
+ */
+export async function openAppTrial(req: AppTrialRequest): Promise<TrialResult> {
+  const until = trialLastDay();
+  const today = new Date().toISOString().slice(0, 10);
+  const notes = [
+    `Essai gratuit ouvert dans l'app Android (Google Play) le ${frenchDate(today)}, jusqu'au ${frenchDate(until)}.`,
+    req.childAge ? `Âge de l'enfant : ${req.childAge}.` : '',
+    `À faire avant la fin : écrire à la famille EN DEHORS de l'app (email${req.whatsapp ? ', WhatsApp' : ''}) pour l'abonnement : carte sur le site ou Mobile Money. Rien ne se paie dans l'app.`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  return openTrialRow(req.email, until, {
+    Nom: req.name,
+    Offre: 'Essai app Android',
+    ...(req.whatsapp ? { WhatsApp: req.whatsapp } : {}),
+    Notes: notes,
+  });
+}
+
+/** One « Accès offerts » row, open until `until` (included). One trial per email. */
+async function openTrialRow(rawEmail: string, until: string, extra: Record<string, unknown>): Promise<TrialResult> {
+  const t = target();
+  if (!t) {
+    console.error('[trial] Airtable env missing (AIRTABLE_API_KEY / AIRTABLE_BASE_ID)');
+    return { ok: false, error: 'not_configured' };
+  }
+  const email = rawEmail.trim().toLowerCase();
 
   try {
     if (await hasAnyRow(email, t)) return { ok: false, error: 'already_used' };
 
-    const notes = [
-      `Essai gratuit sans carte demandé sur ${req.page} le ${frenchDate(today)}, ouvert jusqu'au ${frenchDate(until)}.`,
-      `Offre annoncée : ${EXPO.price} pour un an, à payer après l'essai.`,
-      `Pays : ${req.country}.`,
-      req.childAge ? `Âge de l'enfant : ${req.childAge}.` : '',
-      `À faire : envoyer les détails de paiement ${req.operator} (${EXPO.price}) sur WhatsApp avant la fin de l'essai. Paiement reçu → repousser « Expire le » d'un an, remplir « Référence paiement », « Offre » → « Famille Fondatrice Abidjan » si c'est une place de l'offre.`,
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    const fields: Record<string, unknown> = {
-      Email: email,
-      Actif: true,
-      Nom: req.name,
-      'Expire le': until,
-      Offre: MOBILE_MONEY.offer,
-      Paiement: req.operator,
-      WhatsApp: req.whatsapp,
-      Notes: notes,
-    };
+    const fields: Record<string, unknown> = { Email: email, Actif: true, 'Expire le': until, ...extra };
 
     const res = await fetch(t.url, {
       method: 'POST',
       headers: { Authorization: `Bearer ${t.token}`, 'Content-Type': 'application/json' },
-      // typecast creates the « Essai Mobile Money » choice the first time.
+      // typecast creates a new « Offre » choice the first time.
       body: JSON.stringify({ typecast: true, records: [{ fields }] }),
       cache: 'no-store',
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok) {
-      console.error(`[mobile-money] Airtable responded ${res.status}: ${await res.text().catch(() => '')}`);
+      console.error(`[trial] Airtable responded ${res.status}: ${await res.text().catch(() => '')}`);
       return { ok: false, error: 'airtable_error' };
     }
     return { ok: true, until };
   } catch (err) {
-    console.error('[mobile-money] could not open the trial:', err);
+    console.error('[trial] could not open the trial:', err);
     return { ok: false, error: 'airtable_error' };
   }
 }
