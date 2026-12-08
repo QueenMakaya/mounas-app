@@ -71,6 +71,18 @@ La n° 156, ARAIGNÉE, a été ajoutée le 23 nov. (à la fin du fichier).
 
 ---
 
+## 6 bis. Vidéo « L'alphabet des sons » (104 répliques, environ 10 min)
+
+Texte complet : [`docs/voix/alphabet-des-sons.md`](voix/alphabet-des-sons.md). Le script et les dessins sont prêts, il ne manque que ta voix (la vidéo se monte dessus).
+
+---
+
+## 6 ter. Vidéo « Le fleuve du soir », méditation avant le dodo (45 répliques, environ 8 min)
+
+Texte complet : [`docs/voix/meditation-du-soir.md`](voix/meditation-du-soir.md). Voix du soir, lente et douce. Le script et les dessins sont prêts, il ne manque que ta voix.
+
+---
+
 ## 7. À réécouter, et à refaire si tu n'aimes pas
 
 - les sons **e, é, è** : très courts (environ 0,4 s) ;
@@ -83,5 +95,6 @@ Et tout ce qui ne te plaît pas en écoutant l'app : dis-moi lequel, je le rempl
 
 ## Plus tard
 
-Les 37 nouveaux mots (« À produire ») n'ont pas encore de phrase d'exemple ni de syllabes dans Airtable, et
-64 mots n'ont pas encore de comptine. Quand ils seront écrits, je te prépare la liste à lire.
+Les 37 nouveaux mots sont « Prêt » (8 déc.). Leurs 37 phrases d'exemple sont à enregistrer :
+[`docs/voix/phrases-37-mots.md`](voix/phrases-37-mots.md) (environ 2 min).
+64 mots n'ont pas encore de comptine.

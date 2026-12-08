@@ -7,11 +7,13 @@
  * punctuation don't matter, so « Un autre mot ? » matches "un autre mot".
  */
 import { SYLLABLE_CLIPS, WORD_CLIPS } from './voice-clips-words';
+import { MISSION_CLIPS } from './voice-clips-missions';
 
 const CLIPS: Record<string, string> = {
   // A word that is also a syllable (« yeux ») plays the word.
   ...SYLLABLE_CLIPS,
   ...WORD_CLIPS,
+  ...MISSION_CLIPS,
   // Consignes (prompts.ts)
   'Touche les cartes, puis lis le mot tout seul.': 'consignes/decouvrir-lire.mp3',
   'Écoute bien le mot, puis écris-le avec les sons.': 'consignes/decouvrir-ecoute.mp3',
@@ -96,6 +98,16 @@ const CLIPS: Record<string, string> = {
   'L’équipe Ndop a gagné la course !': 'echecs/fin-course-ndop.mp3',
   'L’équipe Kanga a gagné la course !': 'echecs/fin-course-kanga.mp3',
   'Échec et mat ! L’équipe Kente a gagné !': 'echecs/fin-mat-kente.mp3',
+  // Échecs : Rhinocéros, Éléphant et fins de partie des autres équipes ; calcul : record (Partie 0, 8 déc.)
+  'Le Rhinocéros fonce tout droit : en avant, en arrière ou sur les côtés, aussi loin qu’il veut. Mais jamais en diagonale !': 'echecs/bouge-rhinoceros.mp3',
+  'L’Éléphant marche en diagonale, aussi loin qu’il veut. Il reste toujours sur les cases de la même couleur.': 'echecs/bouge-elephant.mp3',
+  'Le rhinocéros ne voit pas très bien, alors il fonce droit devant lui. Personne n’ose lui barrer la route !': 'echecs/histoire-rhinoceros.mp3',
+  'Le sais-tu ? Dans le tout premier jeu d’échecs, il y a très longtemps, cette pièce était déjà un éléphant !': 'echecs/histoire-elephant.mp3',
+  'Échec et mat ! L’équipe Bogolan a gagné !': 'echecs/fin-mat-bogolan.mp3',
+  'Échec et mat ! L’équipe Kuba a gagné !': 'echecs/fin-mat-kuba.mp3',
+  'Échec et mat ! L’équipe Ndop a gagné !': 'echecs/fin-mat-ndop.mp3',
+  'Échec et mat ! L’équipe Kanga a gagné !': 'echecs/fin-mat-kanga.mp3',
+  'Nouveau record !': 'calcul/nouveau-record.mp3',
   // Leçon du Y (YLesson.tsx)
   'stylo': 'lecon-y/stylo.mp3',
   'cygne': 'lecon-y/cygne.mp3',
