@@ -7,11 +7,13 @@
  * punctuation don't matter, so « Un autre mot ? » matches "un autre mot".
  */
 import { SYLLABLE_CLIPS, WORD_CLIPS } from './voice-clips-words';
+import { MISSION_CLIPS } from './voice-clips-missions';
 
 const CLIPS: Record<string, string> = {
   // A word that is also a syllable (« yeux ») plays the word.
   ...SYLLABLE_CLIPS,
   ...WORD_CLIPS,
+  ...MISSION_CLIPS,
   // Consignes (prompts.ts)
   'Touche les cartes, puis lis le mot tout seul.': 'consignes/decouvrir-lire.mp3',
   'Écoute bien le mot, puis écris-le avec les sons.': 'consignes/decouvrir-ecoute.mp3',
