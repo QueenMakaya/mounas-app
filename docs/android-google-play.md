@@ -20,6 +20,8 @@ Construit dans le dépôt :
 
 **Attention, prénom de l'enfant** : depuis « Plusieurs enfants », le prénom (ou surnom) de chaque enfant est enregistré dans Airtable (table Enfants). Dans « Sécurité des données », déclarer aussi « Nom » (prénom de l'enfant, fonctionnement de l'app), contrairement à ce que dit la partie 5 plus bas.
 
+**Relance automatique** : chaque jour à 14 h UTC (`vercel.json`, `/api/cron/fin-essais`), les familles dont l'essai de l'app finit dans 3 jours reçoivent un email « comment continuer » : carte (lien buy.stripe.com) ou Mobile Money (WhatsApp vers Pam). Les liens ne pointent jamais vers lesmounas.school, qui rouvrirait l'app (sans prix). Pam reçoit la liste. **À régler dans Vercel : la variable `CRON_SECRET`** (n'importe quelle longue phrase secrète), sinon la tâche ne fait rien. À noter : le lien Stripe donne lui-même 14 jours gratuits, donc une famille qui passe par la carte a en tout 28 jours avant le premier prélèvement.
+
 **Ce qu'il reste à Pam** (rien d'autre ne bloque) : partie 7, points 1, 3, 4, 5, 6. **Ce qu'il me reste** : générer le `.aab` (partie 8, point 4) une fois le compte Play créé.
 
 ## En bref

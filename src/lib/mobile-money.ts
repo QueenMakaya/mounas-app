@@ -155,3 +155,33 @@ async function openTrialRow(rawEmail: string, until: string, extra: Record<strin
     return { ok: false, error: 'airtable_error' };
   }
 }
+
+export type EndingTrial = { email: string; name: string; until: string };
+
+/**
+ * App trials (Offre « Essai app Android ») whose last day is `day`
+ * (YYYY-MM-DD), still open. A family that paid has had « Expire le » pushed a
+ * year ahead, so it no longer matches.
+ */
+export async function appTrialsEndingOn(day: string): Promise<EndingTrial[] | null> {
+  const t = target();
+  if (!t) return null;
+  const formula = `AND({Offre} = "Essai app Android", {Actif}, DATETIME_FORMAT({Expire le}, "YYYY-MM-DD") = "${day.replace(/[^0-9-]/g, '')}")`;
+  const res = await fetch(`${t.url}?pageSize=100&filterByFormula=${encodeURIComponent(formula)}`, {
+    headers: { Authorization: `Bearer ${t.token}` },
+    cache: 'no-store',
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  }).catch((err) => {
+    console.error('[trial] Airtable unreachable:', err);
+    return null;
+  });
+  if (!res) return null;
+  if (!res.ok) {
+    console.error(`[trial] Airtable responded ${res.status}: ${await res.text().catch(() => '')}`);
+    return null;
+  }
+  const data = (await res.json()) as { records?: { fields: Record<string, unknown> }[] };
+  return (data.records ?? [])
+    .map((r) => ({ email: String(r.fields.Email ?? '').trim(), name: String(r.fields.Nom ?? '').trim(), until: day }))
+    .filter((r) => r.email.includes('@'));
+}
