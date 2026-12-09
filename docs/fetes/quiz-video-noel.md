@@ -18,7 +18,8 @@ Un quiz à regarder **sur la télé, en famille**, pendant les fêtes. Les famil
 
 - Écrans de la vidéo : `tools/video-educative/script_quiz.py` (aperçu sans voix : `DRY=1 python3 script_quiz.py frames`). La vidéo se monte dès que l'enregistrement de Pam est là : `SR=48000 VOICE_WAV=… VOICE_ORDER=voix-pam-quiz-order.json python3 script_quiz.py video`.
 - Dans `public/promo/fetes/` : `miniature-quiz.jpg`, `story-quiz.jpg`, `story-quiz-ce-soir.jpg` (24 déc. et 1er janv.), `feuille-de-points.pdf`.
-- Le Reel 9:16 se monte avec la voix (répliques des questions 2, 7 et 12).
+- **Vidéo montée avec la voix de Pam** (enregistrement du 9 décembre) : `public/promo/fetes/quiz.mp4`, 17 min 22. Repères des répliques : `tools/video-educative/voix-pam-quiz-order.json` (premières prises et consigne de la manche 5 retirées).
+- **Reel 9:16** : `public/promo/fetes/reel-quiz.mp4`, 1 min 11 (questions 2, 7 et 12, minuteur de 3 s), monté avec `reel_quiz.py`.
 
 ## Le déroulé
 
@@ -136,7 +137,7 @@ Comme pour les autres vidéos : une réplique par prise, avec un petit silence a
 76. Maintenant, tout le monde debout pour la danse de la victoire ! Les mains en l'air, on tourne, et on danse !
 77. Joyeuses fêtes, la famille ! Et à très vite à Mounaville !
 
-## Version courte pour les réseaux (Reel / TikTok / Short, 9:16, environ 35 s)
+## Version courte pour les réseaux (Reel / TikTok / Short, 9:16, 1 min 11)
 
 Reprendre trois questions de la vidéo, avec les mêmes répliques et un minuteur de 3 secondes :
 

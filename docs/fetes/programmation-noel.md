@@ -10,11 +10,11 @@ Contenus : [activites-noel-en-famille.md](activites-noel-en-famille.md) · [quiz
 
 | Quoi | Pour quand |
 |---|---|
-| Pam enregistre les 77 répliques du quiz (texte : docs/voix/quiz-des-fetes.md) | lundi 14 déc. |
-| Carrousel « 14 jeux pour une maison pleine » (11 images : couverture, astuces, 7 cartes de 2 jeux, devinettes, fin) | mercredi 16 déc. |
-| Story « La boîte des fêtes » | mercredi 16 déc. |
-| Vidéo du quiz montée (16:9) + miniature + Story + Reel 9:16 | vendredi 18 déc. |
-| Feuille de points à imprimer (PDF, 4 équipes × 28 questions) | vendredi 18 déc. |
+| Pam enregistre les 77 répliques du quiz (texte : docs/voix/quiz-des-fetes.md) | ✅ fait (9 déc.) |
+| Carrousel « 14 jeux pour une maison pleine » (11 images : couverture, astuces, 7 cartes de 2 jeux, devinettes, fin) | ✅ prêt |
+| Story « La boîte des fêtes » | ✅ prêt |
+| Vidéo du quiz montée (16:9, 17 min 22) + miniature + Story + Reel 9:16 (1 min 11) | ✅ prêt : quiz.mp4, reel-quiz.mp4 |
+| Feuille de points à imprimer (PDF, 4 équipes × 28 questions) | ✅ prêt |
 | Carrousel Kwanzaa (11 images : couverture, Kwanzaa en bref, le kinara, 7 jours, fin) + 7 Stories du jour | ✅ prêt |
 
 ## Le calendrier
