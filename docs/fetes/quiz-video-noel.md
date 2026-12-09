@@ -14,6 +14,12 @@ Un quiz à regarder **sur la télé, en famille**, pendant les fêtes. Les famil
 - Les points : chaque équipe qui trouve marque 1 point. Une **feuille de points** à imprimer (4 colonnes, 28 lignes) peut être donnée en lien dans la description.
 - Musique : groove Mounas doux sous la voix, plus fort pendant les minuteurs.
 
+## Les visuels (prêts)
+
+- Écrans de la vidéo : `tools/video-educative/script_quiz.py` (aperçu sans voix : `DRY=1 python3 script_quiz.py frames`). La vidéo se monte dès que l'enregistrement de Pam est là : `SR=48000 VOICE_WAV=… VOICE_ORDER=voix-pam-quiz-order.json python3 script_quiz.py video`.
+- Dans `public/promo/fetes/` : `miniature-quiz.jpg`, `story-quiz.jpg`, `story-quiz-ce-soir.jpg` (24 déc. et 1er janv.), `feuille-de-points.pdf`.
+- Le Reel 9:16 se monte avec la voix (répliques des questions 2, 7 et 12).
+
 ## Le déroulé
 
 | Temps | Partie |
@@ -89,7 +95,7 @@ Comme pour les autres vidéos : une réplique par prise, avec un petit silence a
 
 ### Manche 4 · L'Afrique et la diaspora
 
-46. Dernière manche : l'Afrique et la diaspora ! Ouvrez grand les oreilles.
+46. Quatrième manche : l'Afrique et la diaspora ! Ouvrez grand les oreilles.
 47. **Question 16.** Quel arbre géant d'Afrique peut vivre plus de mille ans ? Rond rouge : le baobab. Carré vert : le sapin. Triangle jaune : le pommier.
 48. **Réponse.** Rond rouge, le baobab ! Son tronc est si gros qu'il faut parfois toute une famille pour en faire le tour.
 49. **Question 17.** Le kente, ce tissu aux bandes de toutes les couleurs, vient de quel pays ? Rond rouge : le Canada. Carré vert : le Ghana. Triangle jaune : la Norvège.

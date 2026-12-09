@@ -30,11 +30,11 @@ Contenus : [activites-noel-en-famille.md](activites-noel-en-famille.md) · [quiz
 | dim. 20 déc. 12 h | Reel Instagram + Facebook | 3 questions du quiz | reel-quiz.mp4 |
 | dim. 20 déc. 18 h | TikTok vidéo | 3 questions du quiz | reel-quiz.mp4 |
 | lun. 21 déc. 10 h | YouTube Short | 3 questions du quiz | reel-quiz.mp4 |
-| jeu. 24 déc. 16 h | Story Instagram + Facebook | Ce soir, le quiz en famille | story-quiz.jpg |
+| jeu. 24 déc. 16 h | Story Instagram + Facebook | Ce soir, le quiz en famille | story-quiz-ce-soir.jpg |
 | sam. 26 déc. 12 h | Carrousel Instagram + Facebook | Kwanzaa avec les petits : 7 jours, 7 activités | carrousel-kwanzaa-01 à 09.jpg |
 | sam. 26 déc. 18 h | Carrousel TikTok | Kwanzaa avec les petits | carrousel-kwanzaa-01 à 09.jpg |
 | 26 déc. au 1er janv., 9 h | Story Instagram + Facebook (1 par jour) | Le principe et l'activité du jour | story-kwanzaa-1 à 7.jpg |
-| ven. 1er janv. 12 h | Story Instagram + Facebook | Bonne année ! On rejoue au quiz ? | story-quiz-bonne-annee.jpg |
+| ven. 1er janv. 12 h | Story Instagram + Facebook | Bonne année ! On rejoue au quiz ? | story-quiz-ce-soir.jpg |
 
 ## Les textes
 
