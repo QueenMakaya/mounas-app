@@ -10,11 +10,11 @@ Contenus : [activites-noel-en-famille.md](activites-noel-en-famille.md) · [quiz
 
 | Quoi | Pour quand |
 |---|---|
-| Pam enregistre les 54 répliques du quiz | lundi 14 déc. |
-| Carrousel « 12 jeux pour une maison pleine » (couverture + 12 cartes + carte CTA) | mercredi 16 déc. |
+| Pam enregistre les 77 répliques du quiz | lundi 14 déc. |
+| Carrousel « 14 jeux pour une maison pleine » (11 images : couverture, astuces, 7 cartes de 2 jeux, devinettes, fin) | mercredi 16 déc. |
 | Story « La boîte des fêtes » | mercredi 16 déc. |
 | Vidéo du quiz montée (16:9) + miniature + Story + Reel 9:16 | vendredi 18 déc. |
-| Feuille de points à imprimer (PDF, 4 équipes × 20 questions) | vendredi 18 déc. |
+| Feuille de points à imprimer (PDF, 4 équipes × 28 questions) | vendredi 18 déc. |
 | Carrousel Kwanzaa (couverture + 7 cartes + carte CTA) + 7 Stories du jour | mercredi 23 déc. |
 
 ## Le calendrier
@@ -22,8 +22,8 @@ Contenus : [activites-noel-en-famille.md](activites-noel-en-famille.md) · [quiz
 | Quand | Réseaux | Contenu | Média |
 |---|---|---|---|
 | mar. 15 déc. | La lettre des parents (Substack) | Le carnet des fêtes en entier | texte + couverture du carrousel |
-| jeu. 17 déc. 10 h | Carrousel Instagram + Facebook | 12 jeux pour une maison pleine | carrousel-jeux-01 à 14.jpg |
-| jeu. 17 déc. 18 h | Carrousel TikTok | 12 jeux pour une maison pleine | carrousel-jeux-01 à 14.jpg |
+| jeu. 17 déc. 10 h | Carrousel Instagram + Facebook | 14 jeux pour une maison pleine | carrousel-jeux-01 à 11.jpg |
+| jeu. 17 déc. 18 h | Carrousel TikTok | 14 jeux pour une maison pleine | carrousel-jeux-01 à 11.jpg |
 | ven. 18 déc. 19 h | Story Instagram + Facebook | La boîte des fêtes, à préparer ce week-end | story-boite.jpg |
 | sam. 19 déc. 10 h | YouTube vidéo longue | Le grand quiz des fêtes | quiz.mp4 + miniature-quiz.jpg |
 | sam. 19 déc. 10 h | Story Instagram + Facebook | Le quiz est en ligne | story-quiz.jpg |
@@ -38,10 +38,10 @@ Contenus : [activites-noel-en-famille.md](activites-noel-en-famille.md) · [quiz
 
 ## Les textes
 
-**Carrousel Instagram + Facebook · 12 jeux** :
-🎄 MAISON PLEINE, ENFANTS HEUREUX : 12 jeux pour les fêtes, sans écran et presque sans matériel.
+**Carrousel Instagram + Facebook · 14 jeux** :
+🎄 MAISON PLEINE, ENFANTS HEUREUX : 14 jeux pour les fêtes, sans écran et presque sans matériel.
 
-Glisse 👉🏾 Danse et fige, les cadeaux perdus, le conte des grands-parents, l'écho du tam-tam, le relais de la clémentine, l'étoile en wax…
+Glisse 👉🏾 Danse et fige, les cadeaux perdus, le bonhomme de neige d'Abidjan, Chut Papa Noël dort, le relais de la clémentine, l'étoile en wax… et des devinettes pour toute la famille.
 
 Les petits jouent avec les grands, et personne n'est éliminé avant 6 ans 💛
 
@@ -53,15 +53,15 @@ Les Mounas · On apprend en jouant.
 
 #LesMounas #NoëlEnFamille #ActivitéEnfant #JeuxEnFamille #ApprendreEnJouant #FamilleFrancophone #ParentalitéAfro
 
-**Carrousel TikTok · 12 jeux** (titre « 12 jeux pour une maison pleine 🎄 ») :
-Les cousins arrivent ? 12 jeux sans écran pour les fêtes, des tout-petits aux grands-parents 🎄
+**Carrousel TikTok · 14 jeux** (titre « 14 jeux pour une maison pleine 🎄 ») :
+Les cousins arrivent ? 14 jeux sans écran pour les fêtes, des tout-petits aux grands-parents 🎄
 🌱 14 jours gratuits : lesmounas.school/connect
 #LesMounas #NoëlEnFamille #JeuxEnFamille #ApprendreEnJouant #parentsafro
 
-**YouTube · titre** : Le grand quiz des fêtes : 20 questions à jouer en famille | Noël, Kwanzaa, Afrique (dès 3 ans)
+**YouTube · titre** : Le grand quiz des fêtes : 28 questions à jouer en famille | Noël, Kwanzaa, Afrique et Antilles (dès 3 ans)
 
 **YouTube · description** :
-Toute la maison joue ! Faites des équipes (Bogolan, Kuba, Ndop ou Kanga), et répondez aux 20 questions d'Amara : Noël ici et là-bas, Kwanzaa, les sons de Mounaville et l'Afrique et la diaspora.
+Toute la maison joue ! Faites des équipes (Bogolan, Kuba, Ndop ou Kanga), et répondez aux 28 questions d'Amara : Noël ici et là-bas, Kwanzaa (avec l'explication de la fête et du kinara), les sons de Mounaville, l'Afrique et la diaspora, et le tour des pays : Sénégal, Côte d'Ivoire, Cameroun, Haïti, Éthiopie, Congo, Mali, Burkina Faso.
 
 Les petits répondent en montrant la bonne couleur : rond rouge, carré vert ou triangle jaune. Dix secondes par question pour discuter en équipe, puis la réponse et une petite info.
 
@@ -72,14 +72,14 @@ Les petits répondent en montrant la bonne couleur : rond rouge, carré vert ou 
 **Reel Instagram + Facebook · quiz** :
 Petit quiz des fêtes 🎄 Comment beaucoup d'enfants d'Afrique de l'Ouest appellent-ils le Père Noël ? Réponds avant la fin du minuteur !
 
-Les 20 questions du grand quiz sont sur YouTube, à jouer en famille sur la télé : lien en bio 💛
+Les 28 questions du grand quiz sont sur YouTube, à jouer en famille sur la télé : lien en bio 💛
 
 🌱 Une activité de 10 minutes chaque jour : 14 jours gratuits · lesmounas.school/connect
 
 #LesMounas #QuizEnFamille #NoëlEnFamille #Kwanzaa #ApprendreEnJouant #ParentalitéAfro
 
 **TikTok · quiz** (titre « Le quiz des fêtes 🎄 ») :
-3 questions, 3 secondes chacune ⏱️ Ta famille trouve tout ? Les 20 questions sont sur YouTube.
+3 questions, 3 secondes chacune ⏱️ Ta famille trouve tout ? Les 28 questions sont sur YouTube.
 🌱 14 jours gratuits : lesmounas.school/connect
 #LesMounas #QuizEnFamille #NoëlEnFamille #Kwanzaa #parentsafro
 
