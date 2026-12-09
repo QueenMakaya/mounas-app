@@ -9,6 +9,7 @@ Moteur léger pour les vidéos éducatives Les Mounas (écrans SVG, voix brouill
 - `script_nez.py` + `draw_nez.py` : épisode « Les sons du nez » (Samba l'éléphant, balafon, carte d'Afrique).
 - `script_meditation.py` + `draw_nuit.py` : « Le fleuve du soir », méditation avant le dodo (fleuve au coucher du soleil puis la nuit, rond qui respire, musique douce de sanza). Tokens `BREATH`, `FLOW`, `FLOAT`, `TW`, `SWAY`, `GLOW`, `FADEIN` dans `anim.py`.
 - `script_quiz.py` + `draw_fetes.py` : « Le grand quiz des fêtes » (5 manches, 28 questions). Les répliques et les questions sont lues dans `docs/fetes/quiz-video-noel.md` : modifier le document suffit. Clés de l'enregistrement : `r1` à `r77` (le numéro de la réplique).
+- `promo_kwanzaa.py` : carrousel Kwanzaa (11 images) et 7 Stories, une par jour (`story-kwanzaa-1` à `7`).
 - `promo_fetes.py` : carrousel « 14 jeux pour une maison pleine », miniature et Stories du quiz, Story « La boîte des fêtes » (dans `public/promo/fetes/`). `feuille-points-quiz.html` → `feuille-de-points.pdf` avec `fiche-pdf.js`.
 - `fiche-sons.html` + `fiche-pdf.js` : la fiche Skool, exportée en PDF avec Playwright (`node fiche-pdf.js <html> <pdf>`).
 
