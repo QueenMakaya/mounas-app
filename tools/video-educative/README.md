@@ -9,6 +9,7 @@ Moteur léger pour les vidéos éducatives Les Mounas (écrans SVG, voix brouill
 - `script_nez.py` + `draw_nez.py` : épisode « Les sons du nez » (Samba l'éléphant, balafon, carte d'Afrique).
 - `script_meditation.py` + `draw_nuit.py` : « Le fleuve du soir », méditation avant le dodo (fleuve au coucher du soleil puis la nuit, rond qui respire, musique douce de sanza). Tokens `BREATH`, `FLOW`, `FLOAT`, `TW`, `SWAY`, `GLOW`, `FADEIN` dans `anim.py`.
 - `script_c.py` + `draw_c.py` : « Le C caméléon », le C fait « k » devant a, o, u et « s » devant e, i, y (Cali le caméléon, cacao, noix de cola, carte d'Afrique, tente du caméléon). Texte à enregistrer : `texte-a-enregistrer-c-cameleon.md`.
+- `script_bebe.py` + `draw_bebe.py` : « Mon premier alphabet », version tout-petits dès 18 mois (la lettre, son nom, son son répété trois fois, deux ou trois images par lettre). Texte à enregistrer : `texte-a-enregistrer-mon-premier-alphabet.md`.
 - `fiche-sons.html` + `fiche-pdf.js` : la fiche Skool, exportée en PDF avec Playwright (`node fiche-pdf.js <html> <pdf>`).
 
 ## Lancer
