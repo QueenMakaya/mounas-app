@@ -49,6 +49,8 @@ export const PRODUCTS: Product[] = [
     tagline: "La peluche-coussin inspirée du masque Éléphant bamiléké",
     price: '32,99 $',
     inspiration: 'Masque Éléphant bamiléké, Grassfields du Cameroun',
+    // Lien Stripe « GRAND BELE » (32,99 $ + livraison 7,99 $, Canada, États-Unis, Mexique).
+    checkoutUrl: 'https://buy.stripe.com/28E3cwgk97m9elL7Jn8AE07',
     description: [
       "BELE, c'est bien plus qu'une peluche : c'est un petit conteur. Il s'inspire des masques Éléphant des Bamiléké, dans les Grassfields de l'ouest du Cameroun, qui ne sortent que lors des grandes célébrations du village.",
       "Son nom est une jolie fusion : le « B » de Bamiléké et le « ELE » d'éléphant. Comme le masque, BELE porte la force, la sagesse et la grandeur. Il a deux visages : l'un regarde vers l'avenir, l'autre vers la longue histoire de l'Afrique.",
