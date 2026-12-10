@@ -29,6 +29,9 @@ export default function SiteFooter() {
             <Link href="/blog" className="hover:opacity-70" style={{ color: COLORS.cream }}>
               Blog
             </Link>
+            <Link href="/boutique" className="hover:opacity-70" style={{ color: COLORS.cream }}>
+              Boutique
+            </Link>
             <Link href="/#consultation" className="hover:opacity-70" style={{ color: COLORS.cream }}>
               Consultation gratuite
             </Link>

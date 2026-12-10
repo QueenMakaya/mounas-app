@@ -5,6 +5,7 @@ import { COLORS, whatsappLink } from '@/lib/config';
 const NAV = [
   { label: 'Accueil', href: '/' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Boutique', href: '/boutique' },
   { label: 'Consultation', href: '/#consultation' },
   { label: 'English', href: '/#english' },
   { label: "L'app", href: '/app' },
