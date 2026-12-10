@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import DiamondIcon from '@/components/brand/DiamondIcon';
 import EbookSignup from '@/components/marketing/EbookSignup';
@@ -6,6 +7,7 @@ import NewsletterSignup from '@/components/marketing/NewsletterSignup';
 import BookingSection from '@/components/marketing/BookingSection';
 import { COLORS, GUARANTEE, STRIPE_PAYMENT_LINK, whatsappLink } from '@/lib/config';
 import NoCardLink from '@/components/site/NoCardLink';
+import { PRODUCTS } from '@/lib/boutique';
 
 export const metadata: Metadata = {
   title: 'Les Mounas : l’app pour apprendre à lire en français, 10 minutes par jour',
@@ -160,6 +162,56 @@ export default function LandingPage() {
 
           <div className="mt-8">
             <EbookSignup />
+          </div>
+        </div>
+      </section>
+
+      {/* ── BOUTIQUE ── */}
+      <section id="boutique" className="scroll-mt-24 px-4 pb-16 sm:px-6">
+        <div className="mx-auto max-w-4xl rounded-3xl bg-white p-8 shadow-sm sm:p-12">
+          <div className="text-center">
+            <p className="text-xs font-bold uppercase tracking-widest" style={{ color: COLORS.amber }}>
+              La boutique
+            </p>
+            <h2
+              className="mt-3 text-3xl font-bold sm:text-4xl"
+              style={{ fontFamily: 'var(--font-fraunces)', color: COLORS.ink }}
+            >
+              Les peluches des Mounas
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base" style={{ color: 'rgba(26,26,26,0.75)' }}>
+              Des peluches-coussins inspirées des masques africains, pour les câlins, le dodo, les jeux et
+              les voyages. Dès la naissance, et sans limite d&apos;âge.
+            </p>
+          </div>
+          <ul className="mt-8 grid grid-cols-2 gap-4">
+            {PRODUCTS.map((product) => (
+              <li key={product.slug}>
+                <Link href={`/boutique/${product.slug}`} className="group block">
+                  <div className="relative aspect-square overflow-hidden rounded-2xl" style={{ backgroundColor: COLORS.cream }}>
+                    <Image
+                      src={product.images[0].src}
+                      alt={product.images[0].alt}
+                      fill
+                      sizes="(min-width: 640px) 380px, 45vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="mt-3 text-center font-bold" style={{ color: COLORS.ink }}>
+                    {product.name} · <span style={{ color: COLORS.purple }}>{product.price}</span>
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 text-center">
+            <Link
+              href="/boutique"
+              className="inline-block rounded-full px-8 py-4 text-lg font-bold shadow-md transition-opacity hover:opacity-90"
+              style={{ backgroundColor: COLORS.purple, color: COLORS.cream }}
+            >
+              Voir la boutique
+            </Link>
           </div>
         </div>
       </section>

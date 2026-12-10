@@ -49,11 +49,12 @@ export const PRODUCTS: Product[] = [
     description: [
       "BELE, c'est bien plus qu'une peluche : c'est un petit conteur. Il s'inspire des masques Éléphant des Bamiléké, dans les Grassfields de l'ouest du Cameroun, qui ne sortent que lors des grandes célébrations du village.",
       "Son nom est une jolie fusion : le « B » de Bamiléké et le « ELE » d'éléphant. Comme le masque, BELE porte la force, la sagesse et la grandeur. Il a deux visages : l'un regarde vers l'avenir, l'autre vers la longue histoire de l'Afrique.",
-      "Dans la chambre, sur le canapé ou dans les bras de ton enfant, BELE devient un compagnon de câlins et une belle porte d'entrée pour raconter d'où viennent nos histoires.",
+      "De la chambre de bébé au parc, du dodo au voyage en voiture ou en avion, et même pendant l'allaitement, BELE devient un compagnon de câlins et une belle porte d'entrée pour raconter d'où viennent nos histoires.",
     ],
     highlights: [
       'Deux visages, deux histoires à raconter',
-      'Doux à câliner, beau à poser dans la chambre',
+      'De la déco de la chambre de bébé aux jeux, au dodo et aux histoires',
+      "Un compagnon pour la voiture, l'avion, l'allaitement ou le parc",
       "Une jolie façon de parler du Cameroun et de l'art bamiléké",
       'Une partie de chaque achat soutient des artisans et des initiatives culturelles au Cameroun',
     ],
@@ -61,6 +62,7 @@ export const PRODUCTS: Product[] = [
       { label: 'Type', value: 'Peluche et coussin décoratif' },
       { label: 'Dimensions', value: '31 × 31,6 cm, 10 cm d’épaisseur' },
       { label: 'Inspiration', value: 'Masque Éléphant bamiléké (Cameroun)' },
+      { label: 'Âge', value: 'Dès la naissance, sans limite d’âge' },
     ],
     images: [
       {
@@ -78,22 +80,23 @@ export const PRODUCTS: Product[] = [
     price: '24,99 $',
     inspiration: 'Masques africains traditionnels',
     description: [
-      "SARAFRICA, c'est la toute première peluche des Mounas : un masque africain tout doux, à câliner dès la naissance. Ses motifs géométriques et ses couleurs vives éveillent la curiosité des petits comme des grands.",
-      "Elle a deux visages, un de chaque côté : on la retourne selon l'humeur du jour ! Compagnon de jeux, doudou du soir ou coussin dans le salon, elle trouve sa place partout dans la maison.",
+      "SARAFRICA, c'est la toute première peluche des Mounas : un masque africain tout doux, à câliner dès la naissance, et sans limite d'âge. Ses motifs géométriques et ses couleurs vives éveillent la curiosité des petits comme des grands.",
+      "Elle a deux visages, un de chaque côté : on la retourne selon l'humeur du jour ! Déco de la chambre de bébé, doudou du soir, coussin pour l'allaitement, compagnon de voyage en voiture ou en avion, petit siège au parc : elle suit toute la famille, partout.",
       "Chaque peluche est accompagnée d'une carte qui explique la signification et l'histoire du masque. De quoi lancer la conversation avec ton enfant sur la culture africaine, dès le plus jeune âge.",
     ],
     highlights: [
-      'Convient aux enfants dès la naissance',
+      'Dès la naissance, et sans limite d’âge',
       'Deux visages : une peluche réversible',
       "Livrée avec une carte sur l'histoire du masque",
-      'Doudou, coussin ou objet de déco : elle sert à tout',
+      'De la déco de la chambre de bébé aux jeux, au dodo et aux histoires',
+      "Un compagnon pour la voiture, l'avion, l'allaitement ou le parc",
     ],
     details: [
       { label: 'Type', value: 'Peluche et coussin décoratif' },
       { label: 'Dimensions', value: '34 × 27 cm, 5 cm d’épaisseur' },
       { label: 'Tissus', value: 'Velours côtelé, cristal super doux et broderie' },
       { label: 'Rembourrage', value: '100 % polyester' },
-      { label: 'Âge', value: 'Dès la naissance' },
+      { label: 'Âge', value: 'Dès la naissance, sans limite d’âge' },
     ],
     care:
       "Lavage à la main ou cycle délicat de la machine, à l'eau froide pour garder les couleurs. Glisse-la dans un filet à linge ou une taie d'oreiller fermée.",
