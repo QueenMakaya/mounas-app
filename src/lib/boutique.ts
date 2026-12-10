@@ -4,8 +4,9 @@
  * /boutique et /boutique/[slug] ne font que les afficher.
  *
  * Sources (Drive de Pam) : « Fiche Produit - SARAFRICA », « LES MOUNAS - BELE -
- * Model #2 », la carte de remerciement BELE (FR/EN) et les affiches de
- * précommande (prix réguliers 24,99 $ et 32,99 $).
+ * Model #2 », la carte de remerciement BELE (FR/EN) les affiches de
+ * précommande (prix réguliers 24,99 $ et 32,99 $) et la séance photo de
+ * Ramirez (octobre 2023, photos sans filigrane).
  *
  * Paiement par Stripe : chaque peluche a son lien de paiement Stripe
  * (Payment Link, livraison et adresse demandées par Stripe). Tant qu'une
@@ -109,16 +110,28 @@ export const PRODUCTS: Product[] = [
       "Lavage à la main ou cycle délicat de la machine, à l'eau froide pour garder les couleurs. Glisse-la dans un filet à linge ou une taie d'oreiller fermée.",
     images: [
       {
+        src: '/boutique/sarafrica-fauteuil-vert.jpg',
+        alt: 'La peluche SARAFRICA posée sur un fauteuil en velours vert, à côté d’une grande plante',
+        width: 800,
+        height: 1200,
+      },
+      {
         src: '/boutique/sarafrica-deux-visages.jpg',
         alt: 'Les deux visages de la peluche SARAFRICA, un orange et un brun, ornés de zigzags colorés et de broderies, sur fond jaune Mounas',
         width: 900,
         height: 900,
       },
       {
-        src: '/boutique/sarafrica-fauteuil.jpg',
-        alt: 'La peluche SARAFRICA posée comme un coussin sur un fauteuil blanc, près d’une fenêtre',
-        width: 575,
-        height: 900,
+        src: '/boutique/sarafrica-bebe.jpg',
+        alt: 'Un bébé tout sourire qui joue avec la peluche SARAFRICA, assis contre sa maman',
+        width: 800,
+        height: 1200,
+      },
+      {
+        src: '/boutique/sarafrica-etagere.jpg',
+        alt: 'La peluche SARAFRICA en déco sur une étagère de chambre d’enfant, près de livres pour enfants',
+        width: 800,
+        height: 1200,
       },
     ],
   },
