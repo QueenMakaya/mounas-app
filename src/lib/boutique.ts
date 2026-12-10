@@ -7,8 +7,9 @@
  * Model #2 », la carte de remerciement BELE (FR/EN) et les affiches de
  * précommande (prix réguliers 24,99 $ et 32,99 $).
  *
- * Pas de panier pour l'instant : le bouton « Commander » ouvre WhatsApp avec un
- * message prérempli, comme le reste du site.
+ * Paiement par Stripe : chaque peluche a son lien de paiement Stripe
+ * (Payment Link, livraison et adresse demandées par Stripe). Tant qu'une
+ * peluche n'a pas de lien, le bouton ouvre WhatsApp avec un message prérempli.
  */
 
 export type ProductImage = {
@@ -35,6 +36,8 @@ export type Product = {
   details: { label: string; value: string }[];
   /** Conseils d'entretien, quand on les a. */
   care?: string;
+  /** Lien de paiement Stripe (buy.stripe.com). Sans lien : commande par WhatsApp. */
+  checkoutUrl?: string;
   /** La première photo sert de vignette. */
   images: ProductImage[];
 };
@@ -79,6 +82,8 @@ export const PRODUCTS: Product[] = [
     tagline: 'La peluche-coussin inspirée des masques africains traditionnels',
     price: '24,99 $',
     inspiration: 'Masques africains traditionnels',
+    // Lien Stripe existant « SARAFICA » (24,99 $ + livraison 7,99 $, Canada, États-Unis, Mexique).
+    checkoutUrl: 'https://buy.stripe.com/fZe9D25hH5HC58saEF',
     description: [
       "SARAFRICA, c'est la toute première peluche des Mounas : un masque africain tout doux, à câliner dès la naissance, et sans limite d'âge. Ses motifs géométriques et ses couleurs vives éveillent la curiosité des petits comme des grands.",
       "Elle a deux visages, un de chaque côté : on la retourne selon l'humeur du jour ! Déco de la chambre de bébé, doudou du soir, coussin pour l'allaitement, compagnon de voyage en voiture ou en avion, petit siège au parc : elle suit toute la famille, partout.",

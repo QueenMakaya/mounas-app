@@ -79,18 +79,44 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </p>
 
             <div className="mt-6 flex flex-col items-start gap-3">
-              <a
-                href={whatsappLink(orderMessage(product))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full px-8 py-4 text-lg font-bold shadow-md transition-opacity hover:opacity-90"
-                style={{ backgroundColor: COLORS.red, color: COLORS.cream }}
-              >
-                Commander {product.name} sur WhatsApp
-              </a>
-              <p className="text-sm" style={{ color: 'rgba(26,26,26,0.65)' }}>
-                On te répond vite avec les détails de livraison et de paiement.
-              </p>
+              {product.checkoutUrl ? (
+                <>
+                  <a
+                    href={product.checkoutUrl}
+                    className="rounded-full px-8 py-4 text-lg font-bold shadow-md transition-opacity hover:opacity-90"
+                    style={{ backgroundColor: COLORS.red, color: COLORS.cream }}
+                  >
+                    Acheter {product.name}
+                  </a>
+                  <p className="text-sm" style={{ color: 'rgba(26,26,26,0.65)' }}>
+                    🔒 Paiement sécurisé par Stripe. Livraison au Canada, aux États-Unis et au Mexique.{' '}
+                    <a
+                      href={whatsappLink(orderMessage(product))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold underline underline-offset-4"
+                      style={{ color: COLORS.tealDark }}
+                    >
+                      Ailleurs ? Écris-nous sur WhatsApp
+                    </a>
+                  </p>
+                </>
+              ) : (
+                <>
+                  <a
+                    href={whatsappLink(orderMessage(product))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full px-8 py-4 text-lg font-bold shadow-md transition-opacity hover:opacity-90"
+                    style={{ backgroundColor: COLORS.red, color: COLORS.cream }}
+                  >
+                    Commander {product.name} sur WhatsApp
+                  </a>
+                  <p className="text-sm" style={{ color: 'rgba(26,26,26,0.65)' }}>
+                    On te répond vite avec les détails de livraison et de paiement.
+                  </p>
+                </>
+              )}
             </div>
 
             <div className="mt-8 space-y-4 text-base leading-relaxed" style={{ color: 'rgba(26,26,26,0.85)' }}>
