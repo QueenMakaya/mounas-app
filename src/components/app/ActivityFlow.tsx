@@ -1840,6 +1840,23 @@ export type TrialOfferKind = 'demo' | 'visitor';
  * the moment to offer the free trial (demo families and visitors only).
  */
 function TrialOffer({ kind }: { kind: TrialOfferKind }) {
+  return (
+    <>
+      {/* Google Play app: no price nor outside payment (src/lib/android.ts). */}
+      <Link
+        href="/app/rejoindre"
+        className="android-only mx-auto mt-8 flex min-h-14 max-w-sm items-center justify-center rounded-full bg-mpurple px-6 text-center text-lg font-extrabold text-cream shadow-lg active:scale-[0.98]"
+      >
+        Ton enfant a aimé ? Essai gratuit, {TRIAL_DAYS} jours 💜
+      </Link>
+      <div className="buy-only">
+        <WebTrialOffer kind={kind} />
+      </div>
+    </>
+  );
+}
+
+function WebTrialOffer({ kind }: { kind: TrialOfferKind }) {
   const expo = useExpoVisit();
   if (expo) return <ExpoOffer className="mx-auto mt-8 max-w-sm" title="Votre enfant a aimé ? Votre offre de lancement vous attend" />;
   return (

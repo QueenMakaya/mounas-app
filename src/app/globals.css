@@ -255,3 +255,12 @@ body {
   font-weight: 700;
   color: #1a1a1a;
 }
+
+/* Google Play app (src/lib/android.ts): no subscribe button nor price inside
+   the app; `.android-only` replaces them there. Elsewhere, nothing changes. */
+html:not([data-app='android']) .android-only {
+  display: none !important;
+}
+[data-app='android'] .buy-only {
+  display: none !important;
+}

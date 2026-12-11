@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Nunito } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import ClickTracker from "@/components/site/ClickTracker";
+import { ANDROID_TAG_SCRIPT } from "@/lib/android";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -31,7 +32,13 @@ export default function RootLayout({
     <html
       lang="fr"
       className={`${fraunces.variable} ${nunito.variable} h-full antialiased`}
+      // data-app="android" is set by the script below, before React hydrates.
+      suppressHydrationWarning
     >
+      <head>
+        {/* Google Play app: hides subscribe buttons and prices (src/lib/android.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: ANDROID_TAG_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
         {children}
         <Analytics />

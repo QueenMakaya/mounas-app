@@ -97,8 +97,17 @@ export default function LoginForm({ next }: { next: string }) {
 
       {state.status === 'no_access' && (
         <a
+          href="/app/rejoindre"
+          className="android-only mt-4 inline-block rounded-full px-8 py-4 text-lg font-bold shadow-md transition-opacity hover:opacity-90"
+          style={{ backgroundColor: COLORS.red, color: COLORS.cream }}
+        >
+          Ouvrir un essai gratuit
+        </a>
+      )}
+      {state.status === 'no_access' && (
+        <a
           href={STRIPE_PAYMENT_LINK}
-          className="mt-4 inline-block rounded-full px-8 py-4 text-lg font-bold shadow-md transition-opacity hover:opacity-90"
+          className="buy-only mt-4 inline-block rounded-full px-8 py-4 text-lg font-bold shadow-md transition-opacity hover:opacity-90"
           style={{ backgroundColor: COLORS.red, color: COLORS.cream }}
         >
           Commencer l&apos;essai gratuit

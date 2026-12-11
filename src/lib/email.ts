@@ -8,7 +8,7 @@
  * reports `not_configured`.
  */
 
-import { EXPO, whatsappLink } from '@/lib/config';
+import { EXPO, MONTHLY_PRICE, STRIPE_PAYMENT_LINK, whatsappLink } from '@/lib/config';
 
 const DEFAULT_FROM = 'Les Mounas <contact@lesmounas.school>';
 
@@ -185,4 +185,38 @@ export async function sendMobileMoneyWelcome(
   <p>À très vite,<br>Pam et Les Mounas</p>
 </div>`;
   return sendEmail(to, say('Ton essai gratuit Les Mounas est ouvert 🎉', 'Votre essai gratuit Les Mounas est ouvert 🎉'), text, html);
+}
+
+/**
+ * Three days before the end of a trial opened in the Google Play app: how to
+ * continue. Sent outside the app on purpose (Google Play forbids talking about
+ * outside payment inside it). Links go to buy.stripe.com and wa.me, never to
+ * lesmounas.school: on Android those would reopen the app, which shows no price.
+ */
+export async function sendAppTrialEnding(to: string, { name, until }: { name: string; until: string }): Promise<SendResult> {
+  const escape = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const hello = name ? `Bonjour ${name.split(/\s+/)[0]} !` : 'Bonjour !';
+  const mm = whatsappLink(`Bonjour Pam ! Mon essai Les Mounas finit le ${until}, je veux continuer avec Mobile Money (${EXPO.price} pour un an). 🌍`);
+  const card = `Par carte : ${MONTHLY_PRICE}/mois, sans engagement, résiliable à tout moment.`;
+  const mobile = `En Afrique, par Mobile Money : ${EXPO.price} pour un an (soit ${EXPO.pricePerMonth} par mois). Écris à Pam sur WhatsApp.`;
+
+  const text =
+    `${hello}\n\nTon essai gratuit Les Mounas se termine le ${until}. Pour que ton enfant garde son mot du jour, ses progrès et toute l'app :\n\n` +
+    `• ${card}\n  ${STRIPE_PAYMENT_LINK}\n  (utilise la même adresse email : ${to})\n\n• ${mobile}\n  ${mm}\n\n` +
+    `Ses progrès sont gardés : rien n'est perdu.\n\nUne question ? Réponds simplement à cet email.\n\nÀ très vite,\nPam et Les Mounas`;
+
+  const button = (href: string, label: string, bg: string) =>
+    `<a href="${href}" style="display:inline-block;background:${bg};color:#FDF6EC;padding:12px 24px;border-radius:999px;font-weight:bold;text-decoration:none">${label}</a>`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1A1A1A;line-height:1.55;max-width:560px">
+  <p>${escape(hello)}</p>
+  <p>Ton essai gratuit Les Mounas se termine <b>le ${escape(until)}</b>. Pour que ton enfant garde son mot du jour, ses progrès et toute l'app :</p>
+  <p><b>${escape(card)}</b><br>Utilise la même adresse email : <b>${escape(to)}</b>.</p>
+  <p>${button(STRIPE_PAYMENT_LINK, 'Continuer par carte', '#5B1F8C')}</p>
+  <p><b>${escape(mobile)}</b></p>
+  <p>${button(mm, 'Mobile Money : écrire à Pam', '#1F8A70')}</p>
+  <p>Ses progrès sont gardés : rien n'est perdu.</p>
+  <p>Une question ? Réponds simplement à cet email.</p>
+  <p>À très vite,<br>Pam et Les Mounas</p>
+</div>`;
+  return sendEmail(to, `Ton essai Les Mounas se termine le ${until}`, text, html);
 }
